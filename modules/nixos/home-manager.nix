@@ -9,7 +9,7 @@
     backupFileExtension = "backup";
 
     sharedModules = [
-      inputs.nvf.homeManagerModules.default
+      inputs.nvf.homeModules.default
       inputs.sops-nix.homeManagerModules.sops
       inputs.dyad-nix.homeManagerModules.default
     ];
