@@ -3,8 +3,9 @@ onboarding = false
 [ui]
 agent_panel_sort = "spaces"
 
+status_indicators = "dots"
 [theme]
-name = "catppuccin"
+name = "gruvbox"
 auto_switch = false
 
 [keys]
