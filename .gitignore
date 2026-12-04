@@ -43,3 +43,6 @@ ansible.cfg
 
 # Локальные планы и статусы — не коммитим
 plans/
+
+# tele: runtime-лок редактирования config.yml (каталог конфига симлинкнут из репо)
+.config.yml.lock

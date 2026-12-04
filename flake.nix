@@ -61,6 +61,11 @@
     };
 
     comfyui-nix.url = "github:utensils/comfyui-nix/main";
+
+    tele = {
+      url = "github:sorokin-vladimir/tele";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
