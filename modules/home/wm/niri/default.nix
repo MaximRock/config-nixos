@@ -4,7 +4,6 @@ with lib;
 
 let
   cfg = config.modules.home.wm.niri;
-  colors = cfg.theme.colors;
   niriConfigDir = "${variables.basePathFilesDir}/modules/home/wm/niri/config";
   # Конфиг десктоп-шелла Noctalia (обои, бар и т.п.); правится через GUI → пишется в репо
   noctaliaConfigDir = "${variables.basePathFilesDir}/modules/home/wm/niri/noctalia";
@@ -12,7 +11,6 @@ in
 
 {
   imports = [
-    ../../../../lib/niri/theme.nix
     ../../desktop/wayland
   ];
 
@@ -28,15 +26,6 @@ in
         # Noctalia v5 (модуль programs.noctalia в modules/nixos/desktop/niri.nix)
         # заменяет waybar/mako/swaybg/swaylock/swayidle/wlogout — их модули удалены.
       };
-
-      terminals = {
-        wezterm.themeName = cfg.theme.appThemeNames.wezterm;
-        yazi = {
-          themeName = cfg.theme.appThemeNames.yazi;
-          colors = cfg.theme.appColors.yazi;
-        };
-        fastfetch.colors = cfg.theme.appColors.fastfetch;
-      };
     };
 
     xdg.configFile."niri/config.kdl" = {
@@ -49,27 +38,16 @@ in
       source = config.lib.file.mkOutOfStoreSymlink "${niriConfigDir}/binds.kdl";
     };
 
-    xdg.configFile."niri/theme.kdl".text = ''
-      layout {
-          focus-ring {
-              on
-              width 2
-              active-color "${colors.primary}"
-              inactive-color "${colors.surface}"
-          }
-          border {
-              on
-              width 1
-              active-color "${colors.primary}"
-              inactive-color "${colors.border_normal}"
-          }
-          background-color "${colors.background}"
-      }
-
-      overview {
-          backdrop-color "${colors.surface}"
-      }
-    '';
+    xdg.configFile."noctalia/templates.toml".source =
+      config.lib.file.mkOutOfStoreSymlink "${noctaliaConfigDir}/templates.toml";
+    xdg.configFile."noctalia/templates/niri.kdl".source =
+      config.lib.file.mkOutOfStoreSymlink "${noctaliaConfigDir}/templates/niri.kdl";
+    xdg.configFile."noctalia/templates/wezterm.toml".source =
+      config.lib.file.mkOutOfStoreSymlink "${noctaliaConfigDir}/templates/wezterm.toml";
+    xdg.configFile."noctalia/templates/fastfetch.jsonc".source =
+      config.lib.file.mkOutOfStoreSymlink "${noctaliaConfigDir}/templates/fastfetch.jsonc";
+    xdg.configFile."noctalia/templates/yazi-overrides.toml".source =
+      config.lib.file.mkOutOfStoreSymlink "${noctaliaConfigDir}/templates/yazi-overrides.toml";
 
     # Конфиг Noctalia (обои, бар) — симлинк в репо, чтобы GUI-изменения сохранялись
     xdg.configFile."noctalia/settings.toml".source =

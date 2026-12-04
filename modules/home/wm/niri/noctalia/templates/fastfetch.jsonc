@@ -1,0 +1,94 @@
+{
+  "logo": {
+    "type": "kitty",
+    "source": "$HOME/.config/fastfetch/logo.png",
+    "width": 30,
+    "height": 15,
+    "padding": {
+      "top": 1,
+      "bottom": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "color": {
+    "keys": "{{colors.primary.default.hex}}",
+    "title": "{{colors.secondary.default.hex}}",
+    "subtitle": "{{colors.on_surface_variant.default.hex}}",
+    "bar": "{{colors.tertiary.default.hex}}",
+    "separator": "{{colors.outline_variant.default.hex}}"
+  },
+  "modules": [
+    {
+      "type": "title",
+      "keyColor": "{{colors.secondary.default.hex}}"
+    },
+    "separator",
+    {
+      "type": "os",
+      "key": " ",
+      "keyColor": "{{colors.primary.default.hex}}"
+    },
+    {
+      "type": "host",
+      "key": "󰍹 ",
+      "keyColor": "{{colors.secondary.default.hex}}"
+    },
+    {
+      "type": "kernel",
+      "key": " ",
+      "keyColor": "{{colors.tertiary.default.hex}}"
+    },
+    {
+      "type": "uptime",
+      "key": "󰔟 ",
+      "keyColor": "{{colors.tertiary.default.hex}}"
+    },
+    {
+      "type": "shell",
+      "key": " ",
+      "keyColor": "{{colors.secondary.default.hex}}"
+    },
+    {
+      "type": "display",
+      "key": "󰍹 ",
+      "keyColor": "{{colors.primary.default.hex}}"
+    },
+    {
+      "type": "de",
+      "key": " ",
+      "keyColor": "{{colors.tertiary.default.hex}}"
+    },
+    {
+      "type": "theme",
+      "key": " ",
+      "keyColor": "{{colors.secondary.default.hex}}"
+    },
+    {
+      "type": "terminal",
+      "key": " ",
+      "keyColor": "{{colors.primary.default.hex}}"
+    },
+    {
+      "type": "cpu",
+      "key": " ",
+      "keyColor": "{{colors.error.default.hex}}"
+    },
+    {
+      "type": "gpu",
+      "key": "󰢮 ",
+      "keyColor": "{{colors.tertiary.default.hex}}"
+    },
+    {
+      "type": "memory",
+      "key": " ",
+      "keyColor": "{{colors.primary.default.hex}}"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊 ",
+      "keyColor": "{{colors.secondary.default.hex}}"
+    },
+    "colors"
+  ]
+}

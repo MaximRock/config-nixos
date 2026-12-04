@@ -1,4 +1,4 @@
-include "theme.kdl"
+include optional=true "noctalia.kdl"
 include "input.kdl"
 include "binds.kdl"
 

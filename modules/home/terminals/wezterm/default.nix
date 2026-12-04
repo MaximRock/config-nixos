@@ -2,7 +2,6 @@
   config,
   pkgs,
   lib,
-  appThemeNames,
   unstable,
   ...
 }:
@@ -11,24 +10,10 @@ let
   terminalLib = import ../lib.nix { inherit pkgs lib; };
   cfg = config.modules.home.terminals.wezterm;
   weztermPkg = unstable.wezterm;
-
-  themeName = cfg.themeName or appThemeNames.wezterm;
-  themeToScheme = {
-    catppuccin = "Catppuccin Mocha";
-    gruvbox = "Gruvbox Dark (Gogh)";
-    tokyonight = "Tokyo Night";
-  };
-  colorScheme = themeToScheme.${themeName} or "Catppuccin Mocha";
 in
 
 {
-  options.modules.home.terminals.wezterm = terminalLib.mkTerminalOptions "WezTerm" weztermPkg // {
-    themeName = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      description = "Override theme name for WezTerm color scheme";
-    };
-  };
+  options.modules.home.terminals.wezterm = terminalLib.mkTerminalOptions "WezTerm" weztermPkg;
 
   config = lib.mkIf cfg.enable {
     programs.wezterm = {
@@ -36,7 +21,7 @@ in
       package = cfg.package;
 
       settings = {
-        color_scheme = colorScheme;
+        color_scheme = "Noctalia";
 
         font = lib.generators.mkLuaInline ''
           wezterm.font('JetBrainsMono Nerd Font Mono')
@@ -76,33 +61,6 @@ in
           dofile(os.getenv("HOME") .. "/.config/wezterm/keys.lua")
         '';
 
-        colors = {
-          split = "#45475a";
-          tab_bar = {
-            background = "#1e1e2e";
-            active_tab = {
-              bg_color = "#89b4fa";
-              fg_color = "#1e1e2e";
-            };
-            inactive_tab = {
-              bg_color = "#313244";
-              fg_color = "#cdd6f4";
-            };
-            inactive_tab_hover = {
-              bg_color = "#585b70";
-              fg_color = "#cdd6f4";
-            };
-            new_tab = {
-              bg_color = "#1e1e2e";
-              fg_color = "#89b4fa";
-            };
-            new_tab_hover = {
-              bg_color = "#313244";
-              fg_color = "#89b4fa";
-              italic = true;
-            };
-          };
-        };
       };
 
       extraConfig = ''

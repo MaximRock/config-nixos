@@ -31,6 +31,8 @@ in
         size = 24;
       };
 
+      gtk3.extraCss = ''@import url("noctalia.css");'';
+      gtk4.extraCss = ''@import url("noctalia.css");'';
       gtk4.theme = config.gtk.theme;
       gtk4.extraConfig = {
         gtk-theme-name = "Orchis-Dark";

@@ -1,0 +1,21 @@
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["gtk3", "gtk4", "btop"]
+enable_community_templates = true
+community_ids = ["yazi", "fuzzel", "pywalfox"]
+
+[theme.templates.user.niri]
+input_path = "templates/niri.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/noctalia.kdl"
+
+[theme.templates.user.wezterm]
+input_path = "templates/wezterm.toml"
+output_path = "$XDG_CONFIG_HOME/wezterm/colors/Noctalia.toml"
+
+[theme.templates.user.fastfetch]
+input_path = "templates/fastfetch.jsonc"
+output_path = "$XDG_CONFIG_HOME/fastfetch/config.jsonc"
+
+[theme.templates.user.yazi-overrides]
+input_path = "templates/yazi-overrides.toml"
+output_path = "$XDG_CONFIG_HOME/yazi/theme.toml"

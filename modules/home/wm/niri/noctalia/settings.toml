@@ -76,3 +76,8 @@ cy = 303.5
 box_width = 0.0
 box_height = 0.0
 rotation = 0.0
+
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "vibrant"
+mode = "dark"

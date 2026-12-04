@@ -48,6 +48,7 @@ in
             adblocker-ultimate
             gemini-in-sidebar
             simple-translate
+            pywalfox
           ]
           ++ optional cfg.nighttab nighttab;
       };

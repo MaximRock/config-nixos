@@ -15,12 +15,12 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Конфиг дашборда-монитора на столе 3 (niri). Тема gruvbox_dark — в тон wezterm.
+    # Конфиг дашборда-монитора на столе 3 (niri). Тема noctalia — общая палитра Noctalia.
     # theme_background = false + прозрачность wezterm дают эффект матового стекла.
     programs.btop = {
       enable = true;
       settings = {
-        color_theme = "gruvbox_dark";
+        color_theme = "noctalia";
         theme_background = false;
         truecolor = true;
         rounded_corners = true;
