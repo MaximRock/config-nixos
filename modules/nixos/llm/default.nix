@@ -5,14 +5,11 @@
   config,
   pkgs,
   lib,
-  inputs,
+  unstable,
   ...
 }:
 
 let
-  system = pkgs.stdenv.hostPlatform.system;
-  unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
-
   llama-cpp-rocm = unstable.llama-cpp.override {
     rocmSupport = true;
     cudaSupport = false;
@@ -22,7 +19,7 @@ let
 
   rocmEnv = pkgs.symlinkJoin {
     name = "rocm-combined";
-    paths = with pkgs.rocmPackages; [
+    paths = with unstable.rocmPackages; [
       clr
       clr.icd
       rocblas
@@ -37,13 +34,13 @@ lib.mkIf config.modules.nixos.llm.enable {
   # Графический стек и ROCm
   hardware.graphics = {
     enable = true;
-    enable32Bit = true;
-    extraPackages = with pkgs; [
-      rocmPackages.clr
-      rocmPackages.clr.icd
-      rocmPackages.rocblas
-      rocmPackages.hipblas
-      mesa
+    enable32Bit = false;
+    extraPackages = [
+      unstable.rocmPackages.clr
+      unstable.rocmPackages.clr.icd
+      unstable.rocmPackages.rocblas
+      unstable.rocmPackages.hipblas
+      pkgs.mesa
     ];
   };
 
@@ -67,6 +64,6 @@ lib.mkIf config.modules.nixos.llm.enable {
   # llama.cpp с ROCm и утилиты диагностики
   environment.systemPackages = [
     llama-cpp-rocm
-    pkgs.rocmPackages.rocminfo
+    unstable.rocmPackages.rocminfo
   ];
 }

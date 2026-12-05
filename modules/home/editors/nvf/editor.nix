@@ -1,12 +1,13 @@
 # modules/home/editors/nvf/editor.nix
 
-{ config, pkgs, lib, nvfConfig, ... }:
+{ config, pkgs, lib, qtileEnable ? false, ... }:
 
 with lib;
 
 let
   cfg = config.modules.home.editors.nvf;
-  
+  nvfConfig = import ../configs/nvf-config { inherit pkgs qtileEnable; };
+
   # Безопасный доступ к вложенным полям
   plugins = nvfConfig.plugins or {};
   lspCfg = nvfConfig.lsp or {};

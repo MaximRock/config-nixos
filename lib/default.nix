@@ -15,16 +15,13 @@ let
   username = "max";
   qtileEnable = false;
 
-  pkgs = (nixpkgs.legacyPackages.${system}).extend (nixpkgs.lib.composeManyExtensions overlays);
   unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
 
-  overlays = import ./overlays.nix { inherit inputs; };
+  overlays = import ./overlays.nix { inherit inputs qtileEnable; };
 
   variables = import ../home/common/var-default.nix { inherit username; };
 
-  nvfConfig = import ../modules/home/editors/configs/nvf-config { inherit pkgs qtileEnable; };
-
-  inherit (import ./qtile/theme.nix { inherit (pkgs) lib; })
+  inherit (import ./qtile/theme.nix { inherit (nixpkgs) lib; })
     themeName
     themePresets
     activeTheme
@@ -41,7 +38,6 @@ let
       username
       qtileEnable
       variables
-      nvfConfig
       nvf
       llm-agents
       nix-repo-navigator
@@ -62,9 +58,7 @@ in
   inherit
     system
     username
-    pkgs
     variables
-    nvfConfig
     specialArgs
     overlays
     unstable

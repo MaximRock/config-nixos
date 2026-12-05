@@ -24,23 +24,25 @@
       ];
       substituters = lib.mkForce [
         # Официальный кэш — источник правды, всегда самый свежий и полный.
-        # Зеркала ниже — только fallback: у них задержка репликации и таймауты,
-        # каждый промах = локальная сборка из исходников с тестами.
+        # Nix-community — только fallback для пакетов, которых нет в официальном.
         "https://cache.nixos.org/"
         "https://nix-community.cachix.org"
-        "https://comfyui.cachix.org"
-        "https://nix-mirror.freetls.fastly.net"
-        "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-        "https://mirrors.bfsu.edu.cn/nix-channels/store"
-        # "https://cuda-maintainers.cachix.org"
       ];
 
-      trusted-public-keys = [
+      trusted-public-keys = lib.mkForce [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "comfyui.cachix.org-1:33mf9VzoIjzVbp0zwj+fT51HG0y31ZTK3nzYZAX0rec="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        # "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
       ];
+
+      connect-timeout = 5;
+      download-attempts = 3;
+      max-jobs = 4;
+      cores = 4;
+    };
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
     };
   };
 
@@ -72,10 +74,11 @@
   # === Sound ===
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
+  services.speechd.enable = false;
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = true;
+    alsa.support32Bit = false;
     wireplumber.enable = true;
     pulse.enable = true;
   };

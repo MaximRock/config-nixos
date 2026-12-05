@@ -20,17 +20,12 @@
     # rofi
 
     # плеер
-    pipewire
     pavucontrol
-    wireplumber
     deadbeef-with-plugins
     deadbeefPlugins.mpris2
 
     # qtile for widgets
     lm_sensors
-
-    # nixos
-    unstable.nixos-rebuild-ng
 
     # анализ размера /nix/store
     nix-du

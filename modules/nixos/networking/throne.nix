@@ -1,11 +1,11 @@
 {
-  pkgs,
+  unstable,
   ...
 }: {
   programs.throne = {
     enable = true;
     # Throne 1.3.2 из unstable: только там есть поддержка xhttp (Reality+xhttp)
-    package = pkgs.unstable.throne;
+    package = unstable.throne;
     # tunMode из модуля 26.05 НЕ включать: он создаёт wrapper 'throne-core'
     # из несуществующего у 1.3.2 файла share/throne/Core, плюс тянет
     # security.polkit.enablePkexecWrapper, которой в 26.05 нет
@@ -15,7 +15,7 @@
   # Тот же wrapper, что создаёт модуль из unstable, но локально (26.05-модуль
   # не знает нового имени ядра).
   security.wrappers."ThroneCore" = {
-    source = "${pkgs.unstable.throne}/share/throne/ThroneCore";
+    source = "${unstable.throne}/share/throne/ThroneCore";
     owner = "root";
     group = "root";
     # caps из upstream (sing-box.service), как в модуле unstable

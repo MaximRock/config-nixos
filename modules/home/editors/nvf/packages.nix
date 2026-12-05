@@ -4,7 +4,7 @@
   config,
   pkgs,
   lib,
-  nvfConfig,
+  qtileEnable ? false,
   ...
 }:
 
@@ -12,6 +12,7 @@ with lib;
 
 let
   cfg = config.modules.home.editors.nvf;
+  nvfConfig = import ../configs/nvf-config { inherit pkgs qtileEnable; };
   lspCfg = nvfConfig.lsp or { };
   servers = lspCfg.servers or { };
   isServerEnabled = serverName: (servers.${serverName} or { }).enable or false;

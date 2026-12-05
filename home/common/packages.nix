@@ -14,7 +14,6 @@
     # LLm
     nodejs_22
     # python313Packages.huggingface-hub
-    # unstable.mcp-nixos
 
     # Browser (из внешнего флока)
     pkgs.yandex-browser.yandex-browser-stable # nix flake lock --update-input yandex-browser
@@ -32,7 +31,7 @@
     obsidian
 
     # Изображения
-    upscayl
+    #upscayl
 
     telegram-desktop
     # kdePackages.kruler
@@ -40,7 +39,7 @@
 
     gh
 
-    thunderbird
+    #thunderbird
 
   ];
 }

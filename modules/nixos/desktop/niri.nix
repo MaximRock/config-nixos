@@ -8,6 +8,10 @@
   ];
 
   programs.niri.enable = true;
+  programs.niri.useNautilus = true;
+  services.gvfs.enable = true;
+
+  xdg.mime.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
 
   # Десктоп-шелл Noctalia v5 (пакет pkgs.noctalia из stable 26.05)
   programs.noctalia = {
@@ -17,7 +21,7 @@
 
   # foot — терминал для заставки-«матрицы» (и для бинда Mod+T); neo — эффект digital rain
   # ddcutil — яркость внешнего монитора по DDC/CI (использует Noctalia)
-  environment.systemPackages = [ pkgs.xwayland-satellite pkgs.foot pkgs.neo pkgs.bibata-cursors pkgs.ddcutil ];
+  environment.systemPackages = [ pkgs.xwayland-satellite pkgs.foot pkgs.neo pkgs.bibata-cursors pkgs.ddcutil pkgs.nautilus ];
 
   # i2c-dev → /dev/i2c-* для DDC/CI; доступ по ACL пользователю локальной сессии
   hardware.i2c.enable = true;

@@ -1,5 +1,5 @@
 # home/common/default.nix
-{ ... }:
+{ qtileEnable ? false, ... }:
 
 let
   modulesHome = toString ../../modules/home;
@@ -56,7 +56,7 @@ in
     git.enable = true;
 
     flameshot.enable = false;
-    dunst.enable = false; # уведомления — Noctalia (niri); включить при возврате на qtile
+    dunst.enable = qtileEnable; # уведомления — Noctalia (niri)
 
     # AI and Agents
     #    koda.enable = true;
@@ -66,7 +66,7 @@ in
 
     # Desktop
     gtk.enable = true;
-    picom.enable = true;
+    picom.enable = qtileEnable;
 
     # Shell
     zsh.enable = true;

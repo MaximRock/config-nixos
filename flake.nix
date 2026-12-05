@@ -23,15 +23,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nur.url = "github:nix-community/NUR";
-
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
+    nur = {
+      url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    mcp-nixos = {
-      url = "github:utensils/mcp-nixos";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
@@ -59,8 +57,6 @@
       url = "github:MaximRock/mico";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    comfyui-nix.url = "github:utensils/comfyui-nix/main";
 
     tele = {
       url = "github:sorokin-vladimir/tele";

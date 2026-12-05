@@ -1,4 +1,4 @@
-{ inputs }:
+{ inputs, qtileEnable ? false }:
 
 let
   inherit (inputs)
@@ -8,6 +8,7 @@ let
     rime
     ;
 
+  lib = nixpkgs-unstable.lib;
   system = "x86_64-linux";
 
   # Точечные фиксы flaky-тестов python-пакетов.
@@ -40,18 +41,8 @@ let
     });
   };
 in
-[
-  # pkgs.unstable.* — полный unstable channel
-  (final: prev: {
-    unstable = import nixpkgs-unstable {
-      inherit system;
-      config = prev.config // {
-        allowUnfree = true;
-      };
-    };
-  })
-
-  # Точечные python-фиксы (см. pyTestFixes выше).
+lib.optionals qtileEnable [
+  # Точечные python-фиксы (см. pyTestFixes выше), только для Qtile.
   (final: prev: {
     python3Packages = prev.python3Packages.override { overrides = pyTestFixes final; };
     python313Packages = prev.python313Packages.override {
@@ -60,10 +51,28 @@ in
     # Набор интерпретатора для системного сервиса qtile.
     python3 = prev.python3.override { packageOverrides = pyTestFixes final; };
   })
-
+]
+++ [
   # pkgs.yandex-browser.* — пакеты из флейка
   (final: prev: {
     yandex-browser = yandex-browser.packages.${system};
+  })
+
+  # Papirus: propagatedBuildInputs по умолчанию тянут .dev breeze/hicolor.
+  # Нужны только .out для установки иконок.
+  (final: prev: {
+    papirus-icon-theme = prev.papirus-icon-theme.overrideAttrs (old: {
+      propagatedBuildInputs = [
+        prev.kdePackages.breeze-icons.out
+        prev.hicolor-icon-theme.out
+      ];
+      # fixupPhase сканирует ~100k файлов и не завершается.
+      dontFixup = true;
+      postInstall = (old.postInstall or "") + ''
+        mkdir -p $out/nix-support
+        echo "${prev.kdePackages.breeze-icons.out} ${prev.hicolor-icon-theme.out}" > $out/nix-support/propagated-build-inputs
+      '';
+    });
   })
 
   # Внешние overlays

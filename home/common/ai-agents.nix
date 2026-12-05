@@ -16,7 +16,6 @@ in
     "${modulesHome}/ai-agents/dsh"
     "${modulesHome}/ai-agents/updates"
     "${modulesHome}/ai-agents/ponytail"
-    "${modulesHome}/ai-agents/comfyui"
     "${modulesHome}/ai-agents/nix-repo-navigator"
     "${modulesHome}/ai-agents/mico"
   ];
@@ -30,7 +29,6 @@ in
     dsh.enable = true;
     npmUpdate.enable = true;
     ponytail.enable = true;
-    comfyui.enable = false;
     nix-repo-navigator.enable = true;
     mico.enable = true;
   };
