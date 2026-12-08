@@ -8,6 +8,12 @@ from pathlib import Path
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
+from mcp.types import (
+    CallToolRequestParams,
+    CallToolResult,
+    ListToolsResult,
+    PaginatedRequestParams,
+)
 
 
 # Создаём сервер
@@ -29,8 +35,7 @@ def get_repo() -> Path:
 REPO = get_repo()
 
 
-@server.list_tools()
-async def list_tools():
+async def _list_tools():
     from mcp.types import Tool, TextContent
 
     return [
@@ -137,8 +142,7 @@ async def list_tools():
     ]
 
 
-@server.call_tool()
-async def call_tool(name: str, arguments: dict):
+async def _call_tool(name: str, arguments: dict):
     from mcp.types import TextContent
 
     if name == "read_file":
@@ -255,6 +259,18 @@ def _read_file(path: Path):
         return [TextContent(type="text", text=path.read_text())]
     except Exception as e:
         return [TextContent(type="text", text=f"Ошибка чтения {path}: {e}")]
+
+
+async def list_tools(_ctx, _params):
+    return ListToolsResult(tools=await _list_tools())
+
+
+async def call_tool(_ctx, params: CallToolRequestParams):
+    return CallToolResult(content=await _call_tool(params.name, params.arguments or {}))
+
+
+server.add_request_handler("tools/list", PaginatedRequestParams, list_tools)
+server.add_request_handler("tools/call", CallToolRequestParams, call_tool)
 
 
 async def _main():
