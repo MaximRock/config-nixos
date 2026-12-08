@@ -1,19 +1,14 @@
-{ pkgs, unstable, ... }:
+{ pkgs, ... }:
 
 {
-  # Модуль programs.noctalia есть только в nixpkgs-unstable (в stable 26.05 — лишь сам пакет).
-  # Импортируем модуль из уже подключённого unstable-инпута, без нового флейк-инпута.
-  imports = [
-    "${unstable.path}/nixos/modules/programs/wayland/noctalia.nix"
-  ];
-
+  # Модуль programs.noctalia входит в nixpkgs 26.11, отдельный импорт не нужен.
   programs.niri.enable = true;
   programs.niri.useNautilus = true;
   services.gvfs.enable = true;
 
   xdg.mime.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
 
-  # Десктоп-шелл Noctalia v5 (пакет pkgs.noctalia из stable 26.05)
+  # Десктоп-шелл Noctalia v5 (пакет pkgs.noctalia из stable 26.11)
   programs.noctalia = {
     enable = true;
     recommendedServices.enable = true;

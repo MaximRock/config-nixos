@@ -9,10 +9,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # Секрет sops хранится «голым» значением, а systemd EnvironmentFile ждёт KEY=VALUE.
+    sops.templates."searx.env".content =
+      "SEARXNG_SECRET=${config.sops.placeholder.SEARXNG_SECRET}";
+
     services.searx = {
       enable = true;
       openFirewall = false;
-      environmentFile = config.sops.secrets.SEARXNG_SECRET.path;
+      environmentFile = config.sops.templates."searx.env".path;
 
       settings = {
         general.instance_name = "curio";
