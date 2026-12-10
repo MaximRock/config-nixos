@@ -52,10 +52,33 @@ Alias: `nrs` (defined in `modules/home/shell/zsh.nix`). Others: `nrd` (dry-build
 
 Локальный граф NixOS/home-manager: модули, опции, импорты, пакеты, влияние изменений. База — `.repo-navigator/` (gitignored).
 
-- MCP-поверхность: `find` → `module` / `option` / `neighbors` / `impact`; `status` для свежести. Остальные команды (`hop`, `path`, `blast`, `dependencies`, `dependents`, `eval`, flake/packages) — только CLI.
-- Вопросы «где объявлено / кто импортирует / что сломается» — сначала `find`, затем `impact` (принимает путь модуля) / `module` / `option`; grep — только если узла нет.
-- Роли: навигатор — Nix-семантика, provenance опций и impact; graft в этом репозитории отключён (Nix-файлы он не читает), для where-is — `rg`/`read`.
-- Свежесть: граф обновляет служба `nix-repo-navigator-watch` (catch-up при старте + watcher); MCP читает БД и перезагружает generation при смене. `status` — проверить generation.
+**Сначала навигатор, потом grep.** Для Nix-вопросов стартовать с `find`, не с `rg`: каталог Code Mode прячет сигнатуры (`nix-repo-navigator (6 tools, none shown)`), поэтому discovery пропускается — ниже готовые вызовы, копировать без поиска.
+
+| Вопрос | Инструмент |
+|---|---|
+| Где объявлена опция, кто импортирует модуль, как подключён, что сломается от правки, provenance (`declared_in`/`defined_in`) | Навигатор: `find` → `module`/`option`/`impact`/`neighbors`; перед правкой общего модуля — `impact` |
+| Значение опции сейчас | `nix eval` с явной flake-ссылкой (у `option` значений нет) |
+| Текст в `.kdl`/`.toml`/`.lua`/`.sh`, бинды, строки конфигов | `rg`/`read` (graft в этом репозитории отключён и Nix не читает) |
+| Узла нет в выдаче `find` | `rg`, с явной пометкой «в графе нет»; сначала сверить `generation_id` (см. Свежесть) |
+
+Вызовы — только внутри `execute`, готовый префикс: `const nav = tools["nix-repo-navigator"];`
+
+```js
+await nav.status()
+await nav.find({ query: "fuzzel", node_type: "nix_module", limit: 10 })
+// id: nix:<path>, nix_option:<name>, package:<attr>; фильтры: lang, path_contains, id_prefix, fuzzy, offset
+await nav.module({ path: "modules/home/wm/niri/default.nix" })
+await nav.option({ name: "modules.home.desktop.wayland.fuzzel.enable" })
+await nav.neighbors({ node_id: "nix:modules/home/wm/niri/default.nix", depth: 1 })
+await nav.impact({ target: "modules/home/wm/niri/default.nix", max_depth: 3 }) // target принимает путь модуля ИЛИ node id
+```
+
+MCP-поверхность закрыта шестью инструментами выше; остальные (`hop`, `path`, `blast`, `dependencies`, `dependents`, `eval`, flake/packages) — только CLI.
+
+- `option` отдаёт только статичный provenance — параметра значения нет и не предвидится (у графа нет flake-контекста; бывший `include_value` удалён в navigator 0.2.1). Значение опции — через `nix eval`.
+- `status.sync_progress` всегда `null` (поле сохранено для совместимости схемы ответа). Свежесть смотреть только по `generation_id`.
+
+- Свежесть: граф обновляет служба `nix-repo-navigator-watch` (catch-up при старте + watcher); MCP читает БД и перезагружает generation при смене. Первый вызов в сессии — `status`, сверить `generation_id` с CLI `nix-repo-navigator status --root .`; расхождение — подождать/refresh, а не отвечать по старому графу.
 - Ручной refresh — только если служба недоступна:
   `nix-repo-navigator refresh --root . --plugins python --parse-unreferenced --exclude 11`
   (флаги обязательны: без них refresh выкинет Python-узлы; `11/` — корзина, не индексируется).

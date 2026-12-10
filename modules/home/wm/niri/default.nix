@@ -1,4 +1,9 @@
-{ config, lib, variables, ... }:
+{
+  config,
+  lib,
+  variables,
+  ...
+}:
 
 with lib;
 
@@ -22,7 +27,7 @@ in
     modules.home = {
       desktop.wayland = {
         common.enable = true;
-        fuzzel.enable = true;
+        fuzzel.enable = false;
         # Noctalia v5 (модуль programs.noctalia в modules/nixos/desktop/niri.nix)
         # заменяет waybar/mako/swaybg/swaylock/swayidle/wlogout — их модули удалены.
       };

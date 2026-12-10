@@ -11,7 +11,13 @@
 
   programs.rofi = {
     enable = true;
-    modes = [ "drun" "run" "window" "ssh" "calc" ];
+    modes = [
+      "drun"
+      "run"
+      "window"
+      "ssh"
+      "calc"
+    ];
     font = "JetBrainsMono Nerd Font 14";
     plugins = with pkgs; [
       rofi-calc

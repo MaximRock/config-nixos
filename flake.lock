@@ -282,11 +282,11 @@
         "pyproject-nix": "pyproject-nix"
       },
       "locked": {
-        "lastModified": 1795192321,
-        "narHash": "sha256-XnRJID7sjHSlx5A34Wu8c2QhxknrCDSrg3Vfn5k98sE=",
+        "lastModified": 1796924717,
+        "narHash": "sha256-1UB1sU5msZGZoXimvk4VO1+5Ylq0CMjO0HL4C7uHGQk=",
         "owner": "MaximRock",
         "repo": "nix-repo-navigator",
-        "rev": "626418625c0f2fa62fbc46c63f258edeb3c924a8",
+        "rev": "8d5e93ed0f8c4147f5274433761a92bb2869e6a1",
         "type": "github"
       },
       "original": {
