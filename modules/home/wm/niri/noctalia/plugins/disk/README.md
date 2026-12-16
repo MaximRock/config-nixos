@@ -59,6 +59,16 @@ NO DATA
   перекрывают базовый слой). Базовый конфиг репо —
   `modules/home/wm/niri/noctalia/settings.toml`.
 
+  Обязательно `background = false` — иначе Noctalia рисует под карточкой свою
+  полупрозрачную подложку (`surface_container`, `background_opacity = 0.8`),
+  которая застилает обои и портит прозрачность фона карточки:
+
+  ```toml
+  [desktop_widgets.widget.disk_usage.settings]
+  background = false
+  path = "/"
+  ```
+
 ### Примеры в `settings.toml`
 
 Дефолт (сегменты, акцент темы):

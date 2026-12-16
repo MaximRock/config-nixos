@@ -80,10 +80,8 @@ local function card(children)
     padding = PAD,
     gap = 10,
     align = "start",
-    fill = "#000000cc",
+    fill = "#000000b3",
     radius = 16,
-    border = "outline_variant/0.25",
-    borderWidth = 0.5,
     onClick = "onCardClick",
   }, children)
 end
