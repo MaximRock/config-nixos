@@ -80,7 +80,7 @@ local function card(children)
     padding = PAD,
     gap = 10,
     align = "start",
-    fill = "surface_container/0.35",
+    fill = "#000000",
     radius = 16,
     border = "outline_variant/0.25",
     borderWidth = 1,
