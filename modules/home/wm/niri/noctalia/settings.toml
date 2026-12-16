@@ -66,10 +66,10 @@ enabled = true
 [desktop_widgets]
 enabled = true
 schema_version = 2
-widget_order = ["disk_root"]
+widget_order = ["disk_usage"]
 
-[desktop_widgets.widget.disk_root]
-type = "max/disk:root"
+[desktop_widgets.widget.disk_usage]
+type = "max/disk:usage"
 output = "HDMI-A-5"
 cx = 188.0
 cy = 303.5

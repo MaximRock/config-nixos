@@ -1,0 +1,15 @@
+{
+  "settings.path.label": "Путь файловой системы",
+  "settings.path.description": "Точка монтирования (абсолютный путь или ~/...).",
+  "settings.bar.label": "Стиль бара",
+  "settings.bar.description": "Сегменты или ASCII-бар из глифов.",
+  "settings.bar.segments": "Сегменты",
+  "settings.bar.ascii": "ASCII",
+  "settings.glyphs.label": "Глифы ASCII-бара",
+  "settings.glyphs.description": "Набор глифов для bar = ascii.",
+  "settings.glyphs.blocks": "Блоки ░▒▓█",
+  "settings.glyphs.chars": "Символы ·:+*#",
+  "settings.glyphs.dots": "Точки ·∘○◎●",
+  "settings.accent.label": "Акцентный цвет",
+  "settings.accent.description": "primary (тема) или hex-цвет #rrggbb."
+}
