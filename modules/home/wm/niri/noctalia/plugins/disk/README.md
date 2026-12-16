@@ -51,20 +51,63 @@ NO DATA
 | `glyphs` | select | `"blocks"` | Банк для `bar = ascii`: `blocks` (`█`/`░`), `chars` (`#`/`·`), `dots` (`●`/`·`) |
 | `accent` | string | `"primary"` | `primary` (цвет темы) или hex `#rrggbb` / `#rrggbbaa`; некорректное значение → `primary` |
 
-Пример в `settings.toml`:
+### Где задавать
+
+* **GUI** — `noctalia msg desktop-widgets-edit`, выбрать виджет `max/disk:usage`,
+  править поля в инспекторе, кнопка Done.
+* **Файл** — `~/.local/state/noctalia/settings.toml` (GUI-правки пишутся сюда и
+  перекрывают базовый слой). Базовый конфиг репо —
+  `modules/home/wm/niri/noctalia/settings.toml`.
+
+### Примеры в `settings.toml`
+
+Дефолт (сегменты, акцент темы):
 
 ```toml
 [desktop_widgets.widget.disk_usage.settings]
 path = "/"
+bar = "segments"
+glyphs = "blocks"
+accent = "primary"
+```
+
+ASCII-бар с заливкой блоками и оранжевым акцентом:
+
+```toml
+[desktop_widgets.widget.disk_usage.settings]
+path = "/home"
 bar = "ascii"
-glyphs = "chars"
+glyphs = "blocks"
 accent = "#ff9e64"
 ```
 
-Учёт слоёв конфига: базовый `modules/home/wm/niri/noctalia/settings.toml`
-подключён симлинком в `~/.config/noctalia/settings.toml`, а GUI-правки
-(в том числе редактор виджетов) пишутся в `~/.local/state/noctalia/settings.toml`
-и перекрывают базовый слой. После правок в репо — `noctalia msg config-reload`.
+ASCII-бар с символами и синим акцентом с альфа-каналом:
+
+```toml
+[desktop_widgets.widget.disk_usage.settings]
+path = "/boot"
+bar = "ascii"
+glyphs = "chars"
+accent = "#7aa2f7cc"
+```
+
+Точки вместо блоков, путь без ведущего слэша (дополнится автоматически):
+
+```toml
+[desktop_widgets.widget.disk_usage.settings]
+path = "boot"
+bar = "segments"
+glyphs = "dots"
+accent = "primary"
+```
+
+После правки файла:
+
+```sh
+noctalia msg config-reload
+```
+
+Настройки читаются при загрузке плагина, поэтому без reload не подхватятся.
 
 ## Устройство
 
