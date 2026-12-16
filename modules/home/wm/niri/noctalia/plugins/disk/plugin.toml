@@ -49,3 +49,13 @@ entry = "desktop.luau"
   label_key = "settings.accent.label"
   description_key = "settings.accent.description"
   default = "primary"
+
+  [[desktop_widget.setting]]
+  key = "transparency"
+  type = "int"
+  label_key = "settings.transparency.label"
+  description_key = "settings.transparency.description"
+  default = 30
+  min = 0
+  max = 100
+  step = 5

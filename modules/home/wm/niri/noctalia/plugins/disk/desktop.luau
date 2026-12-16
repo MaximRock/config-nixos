@@ -39,6 +39,11 @@ local GLYPHS = noctalia.getConfig("glyphs")
 if GLYPH_BANKS[GLYPHS] == nil then GLYPHS = "blocks" end
 local ACCENT = normalizeAccent(noctalia.getConfig("accent"))
 
+local TRANSPARENCY = tonumber(noctalia.getConfig("transparency"))
+if not TRANSPARENCY or TRANSPARENCY < 0 or TRANSPARENCY > 100 then TRANSPARENCY = 30 end
+local ALPHA_BYTE = math.floor((100 - TRANSPARENCY) * 255 / 100 + 0.5)
+local CARD_FILL = string.format("#000000%02x", ALPHA_BYTE)
+
 local mode = 0
 local latest = nil
 
@@ -80,7 +85,7 @@ local function card(children)
     padding = PAD,
     gap = 10,
     align = "start",
-    fill = "#000000b3",
+    fill = CARD_FILL,
     radius = 16,
     onClick = "onCardClick",
   }, children)

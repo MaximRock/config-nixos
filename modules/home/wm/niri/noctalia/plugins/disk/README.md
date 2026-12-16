@@ -50,11 +50,12 @@ NO DATA
 | `bar` | select | `"segments"` | `segments` — 16 сегментов; `ascii` — строка `[██████████░░░░░░░░]` (18 ячеек) |
 | `glyphs` | select | `"blocks"` | Банк для `bar = ascii`: `blocks` (`█`/`░`), `chars` (`#`/`·`), `dots` (`●`/`·`) |
 | `accent` | string | `"primary"` | `primary` (цвет темы) или hex `#rrggbb` / `#rrggbbaa`; некорректное значение → `primary` |
+| `transparency` | int | `30` | Прозрачность фона карточки, `0..100`: `0` — сплошной чёрный, `100` — полностью прозрачный. Регулируется слайдером в инспекторе виджета. |
 
 ### Где задавать
 
 * **GUI** — `noctalia msg desktop-widgets-edit`, выбрать виджет `max/disk:usage`,
-  править поля в инспекторе, кнопка Done.
+  править поля в инспекторе, кнопка Done. `transparency` — слайдер `0..100`.
 * **Файл** — `~/.local/state/noctalia/settings.toml` (GUI-правки пишутся сюда и
   перекрывают базовый слой). Базовый конфиг репо —
   `modules/home/wm/niri/noctalia/settings.toml`.
@@ -79,6 +80,7 @@ path = "/"
 bar = "segments"
 glyphs = "blocks"
 accent = "primary"
+transparency = 30
 ```
 
 ASCII-бар с заливкой блоками и оранжевым акцентом:

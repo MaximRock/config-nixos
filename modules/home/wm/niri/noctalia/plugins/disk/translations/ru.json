@@ -11,5 +11,7 @@
   "settings.glyphs.chars": "Символы ·:+*#",
   "settings.glyphs.dots": "Точки ·∘○◎●",
   "settings.accent.label": "Акцентный цвет",
-  "settings.accent.description": "primary (тема) или hex-цвет #rrggbb."
+  "settings.accent.description": "primary (тема) или hex-цвет #rrggbb.",
+  "settings.transparency.label": "Прозрачность фона (%)",
+  "settings.transparency.description": "0 — сплошной чёрный, 100 — полностью прозрачный."
 }

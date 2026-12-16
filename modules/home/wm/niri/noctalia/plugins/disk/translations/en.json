@@ -11,5 +11,7 @@
   "settings.glyphs.chars": "Chars ·:+*#",
   "settings.glyphs.dots": "Dots ·∘○◎●",
   "settings.accent.label": "Accent color",
-  "settings.accent.description": "Theme primary or a #rrggbb hex color."
+  "settings.accent.description": "Theme primary or a #rrggbb hex color.",
+  "settings.transparency.label": "Background transparency (%)",
+  "settings.transparency.description": "0 = solid black, 100 = fully transparent."
 }
