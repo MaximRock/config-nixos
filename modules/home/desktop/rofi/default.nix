@@ -11,14 +11,16 @@
 
   programs.rofi = {
     enable = true;
-    modes = [
-      "drun"
-      "run"
-      "window"
-      "ssh"
-      "calc"
-    ];
-    font = "JetBrainsMono Nerd Font 14";
+    settings = {
+      modes = [
+        "drun"
+        "run"
+        "window"
+        "ssh"
+        "calc"
+      ];
+      font = "JetBrainsMono Nerd Font 14";
+    };
     plugins = with pkgs; [
       rofi-calc
       rofi-blezz
