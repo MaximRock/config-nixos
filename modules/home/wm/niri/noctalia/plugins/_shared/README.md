@@ -5,9 +5,10 @@
 
 - `max/disk` — диск (used / free / total)
 - `max/ram` — RAM (used / free / total, swap)
-- `max/cpu` — CPU (load, freq, temp, ядра)
-- `max/gpu` — GPU (load, temp, VRAM)
+- `max/cpu` — CPU (load, freq, temp, ядра, модель)
+- `max/gpu` — GPU (load, temp, VRAM, модель)
 - `max/system` — сводная панель (CPU/RAM/DSK/GPU/SWP, uptime, load, net)
+- `max/net` — сетевой трафик (download / upload / total, как в btop)
 
 Все настройки живут в **одном файле**
 `modules/home/wm/niri/noctalia/plugins/_shared/config.luau` (аналог
@@ -77,6 +78,8 @@ return {
 | `radius` | int | `16` | Радиус скругления карточки |
 | `segments` | int | `16` | Количество сегментов в баре (`bar = segments`) |
 | `ascii_cells` | int | `18` | Количество ячеек ASCII-бара (`bar = ascii`) |
+| `min_height` | int | `0` | Минимальная высота карточки, `0` = авто под контент. `system` — `0` (выше остальных), `net` — `195` |
+| `justify` | string | — | Выравнивание содержимого колонки (например, `space_between` для `net`) |
 
 Любой ключ `appearance` можно переопределить в секции конкретного виджета. Например, только для `ram` другой акцент:
 
@@ -126,6 +129,7 @@ sparkline = { "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" },
 |---|---|---|---|
 | `path` | string | `"/"` | Точка монтирования (абсолютный путь или `~/...`) |
 | `update_ms` | int | `10000` | Период перерисовки, мс |
+| `model` | string | `""` | Модель диска в строке `FREE`; `""` = авто из sysfs (`/sys/class/block/<device>/device/model`) |
 
 ### max/ram
 
@@ -133,6 +137,7 @@ sparkline = { "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" },
 |---|---|---|---|
 | `update_ms` | int | `2000` | Период перерисовки, мс |
 | `show_swap` | bool | `true` | Показывать строку SWAP в breakdown |
+| `model` | string | `"Kingston KF552C40-16"` | Модуль памяти в строке `FREE` (SMBIOS читается только root, задаётся в конфиге) |
 
 ### max/cpu
 
@@ -143,6 +148,7 @@ sparkline = { "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" },
 | `show_freq` | bool | `true` | Показывать частоту CPU |
 | `show_load` | bool | `true` | Показывать load average |
 | `cores` | string | `"sparkline"` | `"sparkline"` | `"bars"` | `"off"` — отображение ядер |
+| `model` | string | `""` | Модель CPU под баром; `""` = авто из `/proc/cpuinfo` (сокращённо, например `i5-12600K`) |
 
 ### max/gpu
 
@@ -151,6 +157,7 @@ sparkline = { "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" },
 | `update_ms` | int | `5000` | Период перерисовки, мс |
 | `show_temp` | bool | `true` | Показывать температуру GPU |
 | `show_vram` | bool | `true` | Показывать VRAM |
+| `model` | string | `"RX 6600"` | Модель GPU под баром (API не отдаёт имя GPU, задаётся в конфиге) |
 
 ### max/system
 
@@ -162,6 +169,16 @@ sparkline = { "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" },
 | `show_uptime` | bool | `true` | Показывать uptime (в теге и breakdown) |
 | `show_net` | bool | `true` | Показывать сетевой трафик (breakdown) |
 | `show_load` | bool | `true` | Показывать load average (breakdown) |
+| `min_height` | int | `0` | `0` = авто: карточка растёт под содержимое (выше остальных) |
+
+### max/net
+
+| Ключ | Тип | Дефолт | Описание |
+|---|---|---|---|
+| `update_ms` | int | `3000` | Период перерисовки, мс |
+| `interface` | string | `""` | Интерфейс; `""` = авто (максимальный накопленный трафик без `lo`) |
+| `min_height` | int | `195` | Выше остальных карточек |
+| `justify` | string | `"space_between"` | Выравнивание содержимого |
 
 ## Макет карточек
 
@@ -175,7 +192,33 @@ sparkline = { "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" },
 футер...
 ```
 
-- Клик по карточке переключает overview ↔ breakdown (как у `max/disk`).
+Примеры по виджету:
+
+```
+disk:                          ram:
+▌ [ DISK // USAGE ] ──── [ FS ] ▌ [ RAM // USAGE ] ────── [ MEM ]
+DSK                 120.3/223G · 54%  RAM                  9.2/15.6G · 59%
+■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+FREE 100.2G · TOSHIBA-TR200         FREE 6.4G · Kingston KF552C40-16
+
+cpu:                          gpu:
+▌ [ CPU // LOAD ] ───────── [ CPU ] ▌ [ GPU // USAGE ] ───── [ GPU ]
+CPU                          23% · 52°C · 3.4G  GPU                         48% · 52°C · 3.1/8.0G
+■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+i5-12600K                         RX 6600
+
+system:                         net:
+▌ [ SYS // TELEMETRY ] ─── [ UP 2d04h ] ▌ [ NET // TRAFFIC ] ─── [ enp7s0 ]
+CPU  ████████░░░░░░░░░░░░░░░░░░░░  23%     ↓ DOWNLOAD        1.2 MB/s · 46.2 MB
+RAM  ██████████████░░░░░░░░░░░░░░  59%     ↑ UPLOAD        300.0 KB/s · 95.5 GB
+DSK  ████████████████░░░░░░░░░░░░  66%     Σ TOTAL                  141.7 MB
+GPU  ████████████████░░░░░░░░░░░░  48%
+```
+
+- `disk`/`ram`/`cpu`/`gpu` — одинаковая фиксированная высота (`appearance.min_height = 130`).
+- `system` — авто-высота (`min_height = 0`), растёт под содержимое, выше остальных.
+- `net` — выше остальных (`min_height = 195`), три строки состояния.
+- Клик по карточке переключает overview ↔ breakdown (как у `max/disk`); `net` без breakdown — клик обновляет данные.
 - Фон — `#000000RR` с прозрачностью из `transparency`; обязательно
   `background = false` в настройках виджета (иначе подложка Noctalia зальёт
   обои).
@@ -197,10 +240,10 @@ disk 10 с). Дефолты `update_ms` подобраны под эти инт�
 ## Диагностика
 
 ```sh
-noctalia plugins lint modules/home/wm/niri/noctalia/plugins/{disk,ram,cpu,gpu,system}
+noctalia plugins lint modules/home/wm/niri/noctalia/plugins/{disk,ram,cpu,gpu,system,net}
 noctalia msg config-reload
 noctalia msg plugins list
-tail -n 80 ~/.cache/noctalia/noctalia.log | grep -iE 'max/(disk|ram|cpu|gpu|system)'
+tail -n 80 ~/.cache/noctalia/noctalia.log | grep -iE 'max/(disk|ram|cpu|gpu|system|net)'
 ```
 
 - `NO DATA` — `[system.monitor]` выключен или данные недоступны.
