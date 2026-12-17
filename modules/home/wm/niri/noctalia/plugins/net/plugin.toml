@@ -1,0 +1,14 @@
+id = "max/net"
+name = "Network traffic"
+version = "1.0.0"
+plugin_api = 22
+author = "max"
+license = "MIT"
+dependencies = []
+tags = ["system", "utility"]
+icon = "network"
+description = "Download/upload speed and cumulative traffic in a mono-ascii TUI desktop widget."
+
+[[desktop_widget]]
+id = "usage"
+entry = "desktop.luau"
