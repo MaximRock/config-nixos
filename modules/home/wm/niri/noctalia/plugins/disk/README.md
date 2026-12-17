@@ -129,7 +129,8 @@ background = false
   рендер через декларативный `ui.*` (`desktopWidget.render`) и общую библиотеку
   `plugins/_shared/mono_ascii.luau`.
 - `plugins/_shared/config.luau` — единый источник правды настроек всех
-  виджетов mono-ascii.
+  виджетов mono-ascii (см. `plugins/_shared/README.md` для полного описания
+  опций всех виджетов).
 - Типографика — `FiraCode Nerd Font Mono` (системный моноширинный шрифт);
   цвета — роли палитры Noctalia (`primary`, `on_surface`, `on_surface_variant`,
   `outline_variant`, `surface_container`), поэтому виджет следует теме обоев.
