@@ -141,10 +141,9 @@ function M.segmentsBar(style, frac, width)
   local w = width or style.width - BORDER_W
   for i = 1, style.segments do
     segs[i] = ui.box({
-      width = w / style.segments,
       height = 7,
       radius = 2,
-      flexGrow = 0,
+      flexGrow = 1,
       fill = i <= active and style.accent or "outline_variant/0.25",
     })
   end
@@ -243,13 +242,14 @@ end
 function M.format.shortCpu(text, maxChars)
   local s = tostring(text or "")
   if s == "" then return s end
-  s = s:gsub("%(%w+%%)", "")
+  s = s:gsub("%(%w+%)", "")
   s = s:gsub("12th Gen ", "")
   s = s:gsub("Intel(R) ", "")
   s = s:gsub("Intel ", "")
   s = s:gsub("AMD ", "")
   s = s:gsub("Ryzen ", "R ")
-  s = s:gsub("Core(TM)", "")
+  s = s:gsub("Core%(TM%) ", "")
+  s = s:gsub("Core ", "")
   s = s:gsub("Processor", "")
   s = s:gsub("CPU", "")
   s = s:gsub("%s+", " ")

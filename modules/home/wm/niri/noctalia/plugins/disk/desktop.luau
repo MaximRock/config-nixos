@@ -1,5 +1,6 @@
 --!nonstrict
--- usage: TUI-карточка в стиле mono-ascii — DISK // USAGE.
+-- usage: TUI-карточка в стиле mono-ascii — DISK // USAGE:
+-- overview (загрузка + бар + FREE · модель) и breakdown по клику (USED/FREE/TOTAL/MODEL).
 -- Настройки — из единого конфига plugins/_shared/config.luau (секция disk + appearance).
 
 local mono = require("../_shared/mono_ascii.luau")
@@ -21,6 +22,7 @@ local function sanitizePath(path)
 end
 
 local PATH = sanitizePath(view.path)
+local mode = 0
 local latest = nil
 local DISK_MODEL = nil
 
@@ -85,6 +87,18 @@ local function render()
   local frac = total > 0 and math.max(0, math.min(1, used / total)) or 0
   local pct = math.floor(frac * 100 + 0.5)
 
+  if mode == 1 then
+    local children = { header("FS") }
+    table.insert(children, metricRow("> USED", string.format("%.1f GB · %d%%", used / GIB, pct), view.accent))
+    table.insert(children, metricRow("  FREE", string.format("%.1f GB", free / GIB), "on_surface_variant"))
+    table.insert(children, metricRow("  TOTAL", string.format("%.1f GB", total / GIB), "on_surface_variant"))
+    if DISK_MODEL then
+      table.insert(children, metricRow("  MODEL", mono.format.fit(DISK_MODEL, 44), "on_surface_variant"))
+    end
+    desktopWidget.render(card(children))
+    return
+  end
+
   local modelStr = DISK_MODEL and mono.format.fit(DISK_MODEL, 44) or ""
   local freeLine = modelStr ~= "" and string.format("FREE %.1fG · %s", free / GIB, modelStr)
     or string.format("FREE %.1fG", free / GIB)
@@ -98,6 +112,7 @@ local function render()
 end
 
 function onCardClick()
+  mode = 1 - mode
   latest = stats()
   render()
 end

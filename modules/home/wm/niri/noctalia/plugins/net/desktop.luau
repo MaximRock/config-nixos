@@ -1,6 +1,6 @@
 --!nonstrict
 -- usage: TUI-карточка в стиле mono-ascii — NET // TRAFFIC:
--- download / upload / total, в духе btop.
+-- overview (download / upload / total, в духе btop) и бары по клику (rate / peak).
 -- Настройки — из единого конфига plugins/_shared/config.luau (секция net + appearance).
 -- Требует plugin_api 22 (require); данные без шелл-команд.
 
@@ -15,6 +15,7 @@ local function label(props)
 end
 
 local mode = 0
+local peak = 0
 
 local function netStats()
   if type(noctalia.systemStats) ~= "function" then return nil end
@@ -73,6 +74,10 @@ local function metricRow(name, value, nameColor)
   return mono.metricRow(view, name, value, nameColor)
 end
 
+local function bar(frac)
+  return mono.bar(view, frac)
+end
+
 local function render()
   local stats = netStats()
   local devs = netDev()
@@ -100,21 +105,40 @@ local function render()
   local txKnown = ifaceStats and ifaceStats.txBytesPerSec ~= nil
   local devKnown = dev ~= nil
 
+  local top = math.max(rxBps, txBps)
+  if top > peak then peak = top end
+
+  if mode == 1 then
+    local function rateFrac(v)
+      if peak <= 0 then return 0 end
+      return math.max(0, math.min(1, v / peak))
+    end
+    desktopWidget.render(card({
+      header(iface or "NET"),
+      metricRow("↓ DOWNLOAD", rxKnown and mono.format.rate(rxBps) or "N/A", view.accent),
+      bar(rxKnown and rateFrac(rxBps) or 0),
+      metricRow("↑ UPLOAD", txKnown and mono.format.rate(txBps) or "N/A", "on_surface_variant"),
+      bar(txKnown and rateFrac(txBps) or 0),
+    }))
+    return
+  end
+
   desktopWidget.render(card({
     header(iface or "NET"),
     metricRow("↓ DOWNLOAD",
       (rxKnown and string.format("%s · %s", mono.format.rate(rxBps), mono.format.bytes(rxBytes)) or "N/A"),
-      view.accent)),
+      view.accent),
     metricRow("↑ UPLOAD",
       (txKnown and string.format("%s · %s", mono.format.rate(txBps), mono.format.bytes(txBytes)) or "N/A"),
-      "on_surface_variant")),
+      "on_surface_variant"),
     metricRow("Σ TOTAL",
       (devKnown and mono.format.bytes(totalBytes) or "N/A"),
-      "on_surface_variant")),
+      "on_surface_variant"),
   }))
 end
 
 function onCardClick()
+  mode = 1 - mode
   render()
 end
 

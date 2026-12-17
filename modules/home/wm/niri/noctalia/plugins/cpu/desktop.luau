@@ -21,12 +21,7 @@ local function cpuModel()
   if not line then return nil end
   local name = line:match(":([^\n]*)") or ""
   name = name:gsub("^%s+", ""):gsub("%s+$", "")
-  -- сокращаем бренды вручную (shortCpu может быть недоступен при частичной загрузке модуля)
-  name = name:gsub("12th Gen ", ""):gsub("Intel(R) ", ""):gsub("Intel ", "")
-       :gsub("AMD ", ""):gsub("Ryzen ", "R "):gsub("Core(TM)", "")
-       :gsub("Processor", ""):gsub("CPU", ""):gsub("%s+", " ")
-       :gsub("^%s+", ""):gsub("%s+$", "")
-  CPU_MODEL = mono.format.fit(name, 24)
+  CPU_MODEL = mono.format.shortCpu(name, 24)
   return CPU_MODEL
 end
 
