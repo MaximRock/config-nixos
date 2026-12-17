@@ -5,9 +5,14 @@
 
 local mono = require("../_shared/mono_ascii.luau")
 local GIB = 1024 * 1024 * 1024
+local FONT = "FiraCode Nerd Font Mono"
 
 local view = mono.widget("ram")
-local WIDTH = view.width
+
+local function label(props)
+  props.fontFamily = props.fontFamily or FONT
+  return ui.label(props)
+end
 
 local mode = 0
 
@@ -52,28 +57,20 @@ local function render()
   local pct = math.floor(math.max(0, math.min(1, (totalMb > 0 and usedMb / totalMb or 0)) * 100 + 0.5))
 
   if mode == 1 then
-    local rows = {
-      { "> USED", string.format("%.1f GB", usedMb / 1024), view.accent },
-      { "  FREE", string.format("%.1f GB", freeMb / 1024), "on_surface_variant" },
-      { "  TOTAL", string.format("%.1f GB", totalMb / 1024), "on_surface_variant" },
-    }
+    local children = { header("MEM") }
+    table.insert(children, metricRow("> USED", string.format("%.1f GB", usedMb / 1024), view.accent))
+    table.insert(children, metricRow("  FREE", string.format("%.1f GB", freeMb / 1024), "on_surface_variant"))
+    table.insert(children, metricRow("  TOTAL", string.format("%.1f GB", totalMb / 1024), "on_surface_variant"))
     if view.show_swap and swap then
       local sUsed = tonumber(swap.usedMb) or 0
       local sTotal = tonumber(swap.totalMb) or 0
-      table.insert(rows, { "  SWAP", string.format("%.1f / %.1f GB", sUsed / 1024, sTotal / 1024), "on_surface_variant" })
-    end
-    local children = { header("MEM") }
-    for _, r in ipairs(rows) do
-      table.insert(children, metricRow(r[1], r[2], r[3]))
+      table.insert(children, metricRow("  SWAP", string.format("%.1f / %.1f GB", sUsed / 1024, sTotal / 1024), "on_surface_variant"))
     end
     desktopWidget.render(card(children))
     return
   end
 
-  local freeBytes = math.max(0, freeMb * 1024 * 1024)
-  local totalBytes = math.max(0, totalMb * 1024 * 1024)
-  local usedBytes = math.max(0, usedMb * 1024 * 1024)
-  local frac = totalBytes > 0 and math.max(0, math.min(1, usedBytes / totalBytes)) or 0
+  local frac = totalMb > 0 and math.max(0, math.min(1, usedMb / totalMb)) or 0
 
   desktopWidget.render(card({
     header("MEM"),
