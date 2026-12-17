@@ -1,7 +1,7 @@
 id = "max/disk"
 name = "Disk usage"
 version = "1.0.0"
-plugin_api = 16
+plugin_api = 22
 author = "max"
 license = "MIT"
 dependencies = []
@@ -12,50 +12,3 @@ description = "Used, free and total filesystem space in a mono-ascii TUI desktop
 [[desktop_widget]]
 id = "usage"
 entry = "desktop.luau"
-
-  [[desktop_widget.setting]]
-  key = "path"
-  type = "string"
-  label_key = "settings.path.label"
-  description_key = "settings.path.description"
-  default = "/"
-
-  [[desktop_widget.setting]]
-  key = "bar"
-  type = "select"
-  label_key = "settings.bar.label"
-  description_key = "settings.bar.description"
-  default = "segments"
-  options = [
-    { value = "segments", label_key = "settings.bar.segments" },
-    { value = "ascii", label_key = "settings.bar.ascii" },
-  ]
-
-  [[desktop_widget.setting]]
-  key = "glyphs"
-  type = "select"
-  label_key = "settings.glyphs.label"
-  description_key = "settings.glyphs.description"
-  default = "blocks"
-  options = [
-    { value = "blocks", label_key = "settings.glyphs.blocks" },
-    { value = "chars", label_key = "settings.glyphs.chars" },
-    { value = "dots", label_key = "settings.glyphs.dots" },
-  ]
-
-  [[desktop_widget.setting]]
-  key = "accent"
-  type = "string"
-  label_key = "settings.accent.label"
-  description_key = "settings.accent.description"
-  default = "primary"
-
-  [[desktop_widget.setting]]
-  key = "transparency"
-  type = "int"
-  label_key = "settings.transparency.label"
-  description_key = "settings.transparency.description"
-  default = 30
-  min = 0
-  max = 100
-  step = 5

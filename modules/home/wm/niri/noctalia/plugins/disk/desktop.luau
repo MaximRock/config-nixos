@@ -1,20 +1,13 @@
 --!nonstrict
 -- usage: TUI-карточка в стиле mono-ascii — DISK // USAGE:
 -- overview (DSK + бар + FREE) и breakdown по клику (USED/FREE/TOTAL).
+-- Настройки — из единого конфига plugins/_shared/config.luau (секция disk + appearance).
 
+local mono = require("../_shared/mono_ascii.luau")
 local GIB = 1024 * 1024 * 1024
-local SEGMENTS = 16
-local ASCII_CELLS = 18
-local WIDTH = 260
-local PAD = 14
-local CONTENT_W = WIDTH - PAD * 2
-local FONT = "FiraCode Nerd Font Mono"
 
-local GLYPH_BANKS = {
-  blocks = { fill = "█", empty = "░" },
-  chars = { fill = "#", empty = "·" },
-  dots = { fill = "●", empty = "·" },
-}
+local view = mono.widget("disk")
+local WIDTH = view.width
 
 local function sanitizePath(path)
   if type(path) ~= "string" or path == "" then return "/" end
@@ -23,26 +16,7 @@ local function sanitizePath(path)
   return "/" .. path
 end
 
-local function normalizeAccent(value)
-  if value == "primary" then return value end
-  if type(value) == "string" then
-    if #value == 7 and value:match("^#%x%x%x%x%x%x$") then return value end
-    if #value == 9 and value:match("^#%x%x%x%x%x%x%x%x$") then return value end
-  end
-  return "primary"
-end
-
-local PATH = sanitizePath(noctalia.getConfig("path"))
-local BAR = noctalia.getConfig("bar")
-if BAR ~= "ascii" then BAR = "segments" end
-local GLYPHS = noctalia.getConfig("glyphs")
-if GLYPH_BANKS[GLYPHS] == nil then GLYPHS = "blocks" end
-local ACCENT = normalizeAccent(noctalia.getConfig("accent"))
-
-local TRANSPARENCY = tonumber(noctalia.getConfig("transparency"))
-if not TRANSPARENCY or TRANSPARENCY < 0 or TRANSPARENCY > 100 then TRANSPARENCY = 30 end
-local ALPHA_BYTE = math.floor((100 - TRANSPARENCY) * 255 / 100 + 0.5)
-local CARD_FILL = string.format("#000000%02x", ALPHA_BYTE)
+local PATH = sanitizePath(view.path)
 
 local mode = 0
 local latest = nil
@@ -53,11 +27,6 @@ local function ellipsize(text, maxChars)
   return text:sub(1, maxChars - 1) .. "…"
 end
 
-local function label(props)
-  props.fontFamily = FONT
-  return ui.label(props)
-end
-
 local function stats()
   if type(noctalia.diskStats) ~= "function" then return nil end
   local ok, result = pcall(noctalia.diskStats, PATH)
@@ -66,62 +35,19 @@ local function stats()
 end
 
 local function header(tag)
-  local bracketColor = "on_surface_variant"
-  return ui.row({ width = CONTENT_W, gap = 4, align = "center" }, {
-    ui.box({ width = 3, height = 12, radius = 1, fill = ACCENT }),
-    label({ text = "[", fontSize = 11, fontWeight = "bold", color = bracketColor }),
-    label({ text = "DISK // USAGE", fontSize = 11, fontWeight = "bold", color = ACCENT }),
-    label({ text = "]", fontSize = 11, fontWeight = "bold", color = bracketColor }),
-    ui.box({ height = 1, flexGrow = 1, fill = "outline_variant/0.5" }),
-    label({ text = "[", fontSize = 10, fontWeight = "bold", color = bracketColor }),
-    label({ text = tag, fontSize = 10, fontWeight = "bold", color = bracketColor }),
-    label({ text = "]", fontSize = 10, fontWeight = "bold", color = bracketColor }),
-  })
+  return mono.header(view, "DISK // USAGE", tag)
 end
 
 local function card(children)
-  return ui.column({
-    width = WIDTH,
-    padding = PAD,
-    gap = 10,
-    align = "start",
-    fill = CARD_FILL,
-    radius = 16,
-    onClick = "onCardClick",
-  }, children)
+  return mono.card(view, children)
 end
 
 local function metricRow(name, value, nameColor)
-  return ui.row({ width = CONTENT_W, align = "center", justify = "space_between" }, {
-    label({ text = name, fontSize = 12, fontWeight = "bold", color = nameColor }),
-    label({ text = value, fontSize = 12, color = "on_surface" }),
-  })
-end
-
-local function segmentsBar(frac)
-  local active = math.floor(frac * SEGMENTS + 0.5)
-  local segs = {}
-  for i = 1, SEGMENTS do
-    segs[i] = ui.box({
-      height = 7,
-      radius = 2,
-      flexGrow = 1,
-      fill = i <= active and ACCENT or "outline_variant/0.25",
-    })
-  end
-  return ui.row({ width = CONTENT_W, gap = 2, align = "center" }, segs)
-end
-
-local function asciiBar(frac)
-  local bank = GLYPH_BANKS[GLYPHS]
-  local filled = math.max(0, math.min(ASCII_CELLS, math.floor(frac * ASCII_CELLS + 0.5)))
-  local text = "[" .. string.rep(bank.fill, filled) .. string.rep(bank.empty, ASCII_CELLS - filled) .. "]"
-  return label({ text = text, fontSize = 12, color = "on_surface_variant" })
+  return mono.metricRow(view, name, value, nameColor)
 end
 
 local function bar(frac)
-  if BAR == "ascii" then return asciiBar(frac) end
-  return segmentsBar(frac)
+  return mono.bar(view, frac)
 end
 
 local function render()
@@ -144,7 +70,7 @@ local function render()
   if mode == 1 then
     desktopWidget.render(card({
       header("FS"),
-      metricRow("> USED", string.format("%.1f GB", used / GIB), ACCENT),
+      metricRow("> USED", string.format("%.1f GB", used / GIB), view.accent),
       metricRow("  FREE", string.format("%.1f GB", free / GIB), "on_surface_variant"),
       metricRow("  TOTAL", string.format("%.1f GB", total / GIB), "on_surface_variant"),
     }))
@@ -165,8 +91,8 @@ function onCardClick()
   render()
 end
 
-local function update()
-  noctalia.setUpdateInterval(10000)
+function update()
+  noctalia.setUpdateInterval(view.update_ms)
   latest = stats()
   render()
 end

@@ -41,93 +41,95 @@ NO DATA
 
 ## Настройки
 
-Настройки entry `usage` (в GUI — инспектор виджета; в конфиге — под
-`[desktop_widgets.widget.disk_usage.settings]`):
+Все настройки виджета (`path`, `bar`, `glyphs`, `accent`, `transparency`,
+`update_ms` и др.) берутся из **единого конфига**
+`modules/home/wm/niri/noctalia/plugins/_shared/config.luau` — секция `disk`
+плюс общая `appearance`/`glyph_banks`. Правка этого файла перезагружает все
+виджеты (hot-reload модуля), отдельная перезагрузка Noctalia не нужна.
 
-| Ключ | Тип | По умолчанию | Значение |
+| Ключ | Где задаётся | По умолчанию | Значение |
 |---|---|---|---|
-| `path` | string | `"/"` | Точка монтирования (абсолютный путь или `~/...`; без ведущего `/` дополняется) |
-| `bar` | select | `"segments"` | `segments` — 16 сегментов; `ascii` — строка `[██████████░░░░░░░░]` (18 ячеек) |
-| `glyphs` | select | `"blocks"` | Банк для `bar = ascii`: `blocks` (`█`/`░`), `chars` (`#`/`·`), `dots` (`●`/`·`) |
-| `accent` | string | `"primary"` | `primary` (цвет темы) или hex `#rrggbb` / `#rrggbbaa`; некорректное значение → `primary` |
-| `transparency` | int | `30` | Прозрачность фона карточки, `0..100`: `0` — сплошной чёрный, `100` — полностью прозрачный. Регулируется слайдером в инспекторе виджета. |
+| `path` | `config.luau` → `disk.path` | `"/"` | Точка монтирования (абсолютный путь или `~/...`; без ведущего `/` дополняется) |
+| `update_ms` | `config.luau` → `disk.update_ms` | `10000` | Период перерисовки карточки, мс |
+| `accent` | `config.luau` → `disk.accent` или `appearance.accent` | `"primary"` | `primary` (цвет темы) или hex `#rrggbb` / `#rrggbbaa`; некорректное значение → `primary` |
+| `bar` | `config.luau` → `disk.bar` или `appearance.bar` | `"segments"` | `segments` — 16 сегментов; `ascii` — строка `[██████████░░░░░░░░]` (18 ячеек) |
+| `glyphs` | `config.luau` → `disk.glyphs` или `appearance.glyphs` | `"blocks"` | Банк для `bar = ascii`: `blocks` (`█`/`░`), `chars` (`#`/`·`), `dots` (`●`/`·`), `shade` (`▓`/`░`) |
+| `transparency` | `config.luau` → `disk.transparency` или `appearance.transparency` | `30` | Прозрачность фона карточки, `0..100`: `0` — сплошной чёрный, `100` — полностью прозрачный |
 
-### Где задавать
-
-* **GUI** — `noctalia msg desktop-widgets-edit`, выбрать виджет `max/disk:usage`,
-  править поля в инспекторе, кнопка Done. `transparency` — слайдер `0..100`.
-* **Файл** — `~/.local/state/noctalia/settings.toml` (GUI-правки пишутся сюда и
-  перекрывают базовый слой). Базовый конфиг репо —
-  `modules/home/wm/niri/noctalia/settings.toml`.
-
-  Обязательно `background = false` — иначе Noctalia рисует под карточкой свою
-  полупрозрачную подложку (`surface_container`, `background_opacity = 0.8`),
-  которая застилает обои и портит прозрачность фона карточки:
-
-  ```toml
-  [desktop_widgets.widget.disk_usage.settings]
-  background = false
-  path = "/"
-  ```
-
-### Примеры в `settings.toml`
+### Примеры в `config.luau`
 
 Дефолт (сегменты, акцент темы):
 
-```toml
-[desktop_widgets.widget.disk_usage.settings]
-path = "/"
-bar = "segments"
-glyphs = "blocks"
-accent = "primary"
-transparency = 30
+```lua
+disk = {
+  path = "/",
+  update_ms = 10000,
+},
 ```
 
 ASCII-бар с заливкой блоками и оранжевым акцентом:
 
-```toml
-[desktop_widgets.widget.disk_usage.settings]
-path = "/home"
-bar = "ascii"
-glyphs = "blocks"
-accent = "#ff9e64"
+```lua
+disk = {
+  path = "/home",
+  bar = "ascii",
+  glyphs = "blocks",
+  accent = "#ff9e64",
+},
 ```
 
 ASCII-бар с символами и синим акцентом с альфа-каналом:
 
-```toml
-[desktop_widgets.widget.disk_usage.settings]
-path = "/boot"
-bar = "ascii"
-glyphs = "chars"
-accent = "#7aa2f7cc"
+```lua
+disk = {
+  path = "/boot",
+  bar = "ascii",
+  glyphs = "chars",
+  accent = "#7aa2f7cc",
+},
 ```
 
 Точки вместо блоков, путь без ведущего слэша (дополнится автоматически):
 
+```lua
+disk = {
+  path = "boot",
+  bar = "segments",
+  glyphs = "dots",
+},
+```
+
+Переопределить только для disk, оставив общий `appearance`:
+
+```lua
+disk = {
+  path = "/",
+  transparency = 60,
+  glyphs = { fill = "▓", empty = "░" },
+},
+```
+
+Обязательно `background = false` — иначе Noctalia рисует под карточкой свою
+полупрозрачную подложку (`surface_container`, `background_opacity = 0.8`),
+которая застилает обои и портит прозрачность фона карточки:
+
 ```toml
 [desktop_widgets.widget.disk_usage.settings]
-path = "boot"
-bar = "segments"
-glyphs = "dots"
-accent = "primary"
+background = false
 ```
 
-После правки файла:
-
-```sh
-noctalia msg config-reload
-```
-
-Настройки читаются при загрузке плагина, поэтому без reload не подхватятся.
+В конфиге виджета не задавайте `path`/`bar`/`glyphs`/`accent`/`transparency`
+— они игнорируются (есть только в `config.luau`).
 
 ## Устройство
 
-- `plugin.toml` — `id = "max/disk"`, `plugin_api = 16`, `[[desktop_widget]]`
-  `id = "usage"`, настройки `path`/`bar`/`glyphs`/`accent`.
-- `desktop.luau` — `update()` раз в 10 с + `onCardClick()`; рендер через
-  декларативный `ui.*` (`desktopWidget.render`).
-- `translations/en.json`, `translations/ru.json` — подписи настроек.
+- `plugin.toml` — `id = "max/disk"`, `plugin_api = 22` (нужен `require`),
+  `[[desktop_widget]] id = "usage"`, без блоков `[[setting]]` (единый конфиг).
+- `desktop.luau` — `update()` раз в `disk.update_ms` + `onCardClick()`;
+  рендер через декларативный `ui.*` (`desktopWidget.render`) и общую библиотеку
+  `plugins/_shared/mono_ascii.luau`.
+- `plugins/_shared/config.luau` — единый источник правды настроек всех
+  виджетов mono-ascii.
 - Типографика — `FiraCode Nerd Font Mono` (системный моноширинный шрифт);
   цвета — роли палитры Noctalia (`primary`, `on_surface`, `on_surface_variant`,
   `outline_variant`, `surface_container`), поэтому виджет следует теме обоев.
@@ -154,15 +156,14 @@ noctalia msg config-reload
 tail -n 80 ~/.cache/noctalia/noctalia.log | grep -iE 'max/disk|plugin'
 ```
 
-Проверка TOML/переводов:
+Проверка TOML:
 
 ```sh
 python3 - <<'EOF'
-import tomllib, json
+import tomllib
 tomllib.load(open("modules/home/wm/niri/noctalia/plugins/disk/plugin.toml", "rb"))
 tomllib.load(open("modules/home/wm/niri/noctalia/settings.toml", "rb"))
-for lang in ("en", "ru"):
-    json.load(open(f"modules/home/wm/niri/noctalia/plugins/disk/translations/{lang}.json"))
+print("TOML OK")
 EOF
 ```
 
