@@ -13,6 +13,7 @@ return {
     radius = 16,
     segments = 16,
     ascii_cells = 18,
+    min_height = 130,          -- 0 = авто (высота под контент); >0 = фиксированная
   },
 
   -- Замена символов: банки можно менять или добавлять свои; виджет выбирает по имени.
@@ -29,10 +30,12 @@ return {
   disk = {
     update_ms = 10000,
     path = "/",
+    model = "",                -- "" = авто из sysfs (TOSHIBA-TR200)
   },
   ram = {
     update_ms = 2000,
     show_swap = true,
+    model = "Kingston KF552C40-16",
   },
   cpu = {
     update_ms = 2000,
@@ -40,11 +43,13 @@ return {
     show_freq = true,
     show_load = true,
     cores = "sparkline",       -- "sparkline" | "bars" | "off"
+    model = "",                -- "" = авто из /proc/cpuinfo → i5-12600K
   },
   gpu = {
     update_ms = 5000,
     show_temp = true,
     show_vram = true,
+    model = "RX 6600",         -- API не отдаёт имя GPU; задаётся вручную
   },
   system = {
     update_ms = 3000,
@@ -53,5 +58,6 @@ return {
     show_uptime = true,
     show_net = true,
     show_load = true,
+    min_height = 0,            -- авто: карточка растёт под содержимое (выше остальных)
   },
 }

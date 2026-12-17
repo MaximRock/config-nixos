@@ -22,6 +22,29 @@ end
 
 local PATH = sanitizePath(view.path)
 local latest = nil
+local DISK_MODEL = nil
+
+local function diskModel()
+  if type(view.model) == "string" and view.model ~= "" then return view.model end
+  if type(noctalia.diskMounts) ~= "function" or type(noctalia.readFile) ~= "function" then return nil end
+  local ok, mounts = pcall(noctalia.diskMounts)
+  if not ok or type(mounts) ~= "table" then return nil end
+  local best = nil
+  local bestLen = 0
+  for _, m in ipairs(mounts) do
+    local src = m and m.source
+    local mp = m and m.path
+    if type(src) == "string" and type(mp) == "string" and #mp > 0 and PATH:sub(1, #mp) == mp and #mp > bestLen then
+      best = src; bestLen = #mp
+    end
+  end
+  if not best then return nil end
+  local dev = best:match("/dev/(.+)") or ""
+  dev = dev:gsub("p?%d+$", "")
+  local ok2, raw = pcall(noctalia.readFile, "/sys/class/block/" .. dev .. "/device/model")
+  if not ok2 or type(raw) ~= "string" then return nil end
+  return raw:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+end
 
 local function stats()
   if type(noctalia.diskStats) ~= "function" then return nil end
@@ -62,11 +85,15 @@ local function render()
   local frac = total > 0 and math.max(0, math.min(1, used / total)) or 0
   local pct = math.floor(frac * 100 + 0.5)
 
+  local modelStr = DISK_MODEL and mono.format.fit(DISK_MODEL, 44) or ""
+  local freeLine = modelStr ~= "" and string.format("FREE %.1fG · %s", free / GIB, modelStr)
+    or string.format("FREE %.1fG", free / GIB)
+
   desktopWidget.render(card({
     header("FS"),
     metricRow("DSK", string.format("%.1f/%.0fG · %d%%", used / GIB, total / GIB, pct), "on_surface_variant"),
     bar(frac),
-    label({ text = string.format("FREE %.1fG", free / GIB), fontSize = 10, color = "on_surface_variant" }),
+    label({ text = freeLine, fontSize = 10, color = "on_surface_variant" }),
   }))
 end
 
@@ -78,6 +105,7 @@ end
 function update()
   noctalia.setUpdateInterval(view.update_ms)
   latest = stats()
+  if DISK_MODEL == nil then DISK_MODEL = diskModel() end
   render()
 end
 

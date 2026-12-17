@@ -113,14 +113,15 @@ end
 local function renderOverview(stats, ds)
   local rowsCfg = type(view.rows) == "table" and view.rows or { "cpu", "ram", "disk", "gpu" }
   local contentW = WIDTH - 2 * 14
+  local barW = math.max(24, contentW - 30 - 34 - 2 * 6)   -- имя 30 + процент 34 + два gap 6
   local children = { header(tagText()) }
   for _, kind in ipairs(rowsCfg) do
     local lbl, frac, pctStr = rowStat(kind, stats, ds)
     if lbl then
       local row = ui.row({ width = contentW, gap = 6, align = "center" }, {
         label({ text = lbl, fontSize = 11, fontWeight = "bold", color = "on_surface_variant", width = 30 }),
-        mono.bar(view, frac),
-        label({ text = pctStr, fontSize = 11, fontWeight = "bold", color = view.accent, width = 34, align = "end" }),
+        mono.bar(view, frac, barW),
+        label({ text = pctStr, fontSize = 11, fontWeight = "bold", color = view.accent, width = 34, textAlign = "end" }),
       })
       table.insert(children, row)
     else

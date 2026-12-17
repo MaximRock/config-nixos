@@ -72,11 +72,15 @@ local function render()
 
   local frac = totalMb > 0 and math.max(0, math.min(1, usedMb / totalMb)) or 0
 
+  local modelStr = (type(view.model) == "string" and view.model ~= "") and mono.format.fit(view.model, 44) or ""
+  local freeLine = modelStr ~= "" and string.format("FREE %.1fG · %s", freeMb / 1024, modelStr)
+    or string.format("FREE %.1fG", freeMb / 1024)
+
   desktopWidget.render(card({
     header("MEM"),
     metricRow("RAM", string.format("%.1f/%.1fG · %d%%", usedMb / 1024, totalMb / 1024, pct), "on_surface_variant"),
     bar(frac),
-    label({ text = string.format("FREE %.1fG", freeMb / 1024), fontSize = 10, color = "on_surface_variant" }),
+    label({ text = freeLine, fontSize = 10, color = "on_surface_variant" }),
   }))
 end
 

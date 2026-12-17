@@ -114,11 +114,16 @@ local function render()
   end
   local footer = #footerParts > 0 and table.concat(footerParts, " · ") or ""
 
-  desktopWidget.render(card({
+  local children = {
     header("GPU"),
     metricRow("GPU", usage and string.format("%d%% %s", math.floor(usage + 0.5), footer) or "N/A", "on_surface_variant"),
     bar(frac),
-  }))
+  }
+  local gpuModel = type(view.model) == "string" and view.model ~= "" and view.model or nil
+  if gpuModel then
+    table.insert(children, label({ text = mono.format.fit(gpuModel, 44), fontSize = 10, color = "on_surface_variant" }))
+  end
+  desktopWidget.render(card(children))
 end
 
 function onCardClick()

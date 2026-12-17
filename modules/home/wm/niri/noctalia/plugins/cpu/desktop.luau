@@ -10,6 +10,26 @@ local WIDTH = view.width
 
 local mode = 0
 
+local CPU_MODEL = nil
+local function cpuModel()
+  if CPU_MODEL then return CPU_MODEL end
+  if type(view.model) == "string" and view.model ~= "" then CPU_MODEL = view.model; return CPU_MODEL end
+  if type(noctalia.readFile) ~= "function" then return nil end
+  local ok, raw = pcall(noctalia.readFile, "/proc/cpuinfo")
+  if not ok or type(raw) ~= "string" then return nil end
+  local line = raw:match("[^\n]*model name[^\n]*")
+  if not line then return nil end
+  local name = line:match(":([^\n]*)") or ""
+  name = name:gsub("^%s+", ""):gsub("%s+$", "")
+  -- сокращаем бренды вручную (shortCpu может быть недоступен при частичной загрузке модуля)
+  name = name:gsub("12th Gen ", ""):gsub("Intel(R) ", ""):gsub("Intel ", "")
+       :gsub("AMD ", ""):gsub("Ryzen ", "R "):gsub("Core(TM)", "")
+       :gsub("Processor", ""):gsub("CPU", ""):gsub("%s+", " ")
+       :gsub("^%s+", ""):gsub("%s+$", "")
+  CPU_MODEL = mono.format.fit(name, 24)
+  return CPU_MODEL
+end
+
 local function stats()
   if type(noctalia.systemStats) ~= "function" then return nil end
   local ok, result = pcall(noctalia.systemStats)
@@ -124,11 +144,16 @@ local function render()
   if freqMhz then table.insert(footerParts, string.format("%.1fG", tonumber(freqMhz) / 1000)) end
   local footer = #footerParts > 0 and table.concat(footerParts, " · ") or ""
 
-  desktopWidget.render(card({
+  local children = {
     header("CPU"),
     metricRow("CPU", string.format("%d%% %s", math.floor(usage + 0.5), footer), "on_surface_variant"),
     bar(frac),
-  }))
+  }
+  local modelLine = CPU_MODEL and mono.format.fit(CPU_MODEL, 24) or ""
+  if modelLine ~= "" then
+    table.insert(children, ui.label({ text = modelLine, fontSize = 10, color = "on_surface_variant", fontFamily = FONT }))
+  end
+  desktopWidget.render(card(children))
 end
 
 function onCardClick()
@@ -138,6 +163,7 @@ end
 
 function update()
   noctalia.setUpdateInterval(view.update_ms)
+  if CPU_MODEL == nil then CPU_MODEL = cpuModel() end
   render()
 end
 

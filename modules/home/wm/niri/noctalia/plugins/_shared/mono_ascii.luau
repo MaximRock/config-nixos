@@ -76,6 +76,8 @@ function M.widget(name)
   style.segments   = clamp(toInt(section.segments, app.segments or 16), 4, 64)
   style.ascii_cells= clamp(toInt(section.ascii_cells, app.ascii_cells or 18), 8, 64)
   style.update_ms  = clamp(toInt(section.update_ms, 1000), 500, 300000)
+  style.min_height = clamp(toInt(section.min_height, app.min_height or 0), 0, 4000)
+  style.justify    = type(section.justify) == "string" and section.justify or app.justify
   -- пробрасываем остальные ключи секции (disk_path, rows, show_swap, show_temp, …)
   for k, v in pairs(section) do
     if style[k] == nil then
@@ -92,7 +94,7 @@ local function label(props)
 end
 
 function M.card(style, children)
-  return ui.column({
+  local props = {
     width = style.width,
     padding = PAD,
     gap = 10,
@@ -100,7 +102,14 @@ function M.card(style, children)
     fill = style.fill,
     radius = style.radius,
     onClick = "onCardClick",
-  }, children)
+  }
+  if style.min_height and style.min_height > 0 then
+    props.minHeight = style.min_height
+  end
+  if style.justify then
+    props.justify = style.justify
+  end
+  return ui.column(props, children)
 end
 
 function M.header(style, title, tag)
@@ -126,30 +135,32 @@ function M.metricRow(style, name, value, nameColor)
   })
 end
 
-function M.segmentsBar(style, frac)
+function M.segmentsBar(style, frac, width)
   local active = math.floor(frac * style.segments + 0.5)
   local segs = {}
+  local w = width or style.width - BORDER_W
   for i = 1, style.segments do
     segs[i] = ui.box({
+      width = w / style.segments,
       height = 7,
       radius = 2,
-      flexGrow = 1,
+      flexGrow = 0,
       fill = i <= active and style.accent or "outline_variant/0.25",
     })
   end
-  return ui.row({ width = style.width - BORDER_W, gap = 2, align = "center" }, segs)
+  return ui.row({ width = w, gap = 2, align = "center" }, segs)
 end
 
-function M.asciiBar(style, frac)
+function M.asciiBar(style, frac, width)
   local bank = style.glyphs
   local filled = math.max(0, math.min(style.ascii_cells, math.floor(frac * style.ascii_cells + 0.5)))
   local text = "[" .. string.rep(bank.fill, filled) .. string.rep(bank.empty, style.ascii_cells - filled) .. "]"
-  return label({ text = text, fontSize = 12, color = "on_surface_variant" })
+  return label({ text = text, fontSize = 12, color = "on_surface_variant", width = width or nil })
 end
 
-function M.bar(style, frac)
-  if style.bar == "ascii" then return M.asciiBar(style, frac) end
-  return M.segmentsBar(style, frac)
+function M.bar(style, frac, width)
+  if style.bar == "ascii" then return M.asciiBar(style, frac, width) end
+  return M.segmentsBar(style, frac, width)
 end
 
 function M.sparkline(style, values)
@@ -208,6 +219,42 @@ function M.format.uptimeShort(seconds)
   local h = math.floor(s / 3600)
   if d > 0 then return string.format("%dd%02dh", d, h) end
   return string.format("%dh", h)
+end
+
+-- Обрезает строку до maxChars символов с многоточием (для имён оборудования).
+function M.format.fit(text, maxChars)
+  local s = tostring(text or "")
+  if maxChars <= 0 then return "" end
+  if #s <= maxChars then return s end
+  if maxChars <= 3 then return string.sub(s, 1, maxChars) end
+  return string.sub(s, 1, maxChars - 3) .. "..."
+end
+
+-- Форматирует байты как B / KB / MB / GB (для накопленного трафика).
+function M.format.bytes(n)
+  local v = tonumber(n) or 0
+  if v < 1024 then return string.format("%d B", math.floor(v + 0.5)) end
+  if v < 1024 * 1024 then return string.format("%.1f KB", v / 1024) end
+  if v < 1024 * 1024 * 1024 then return string.format("%.1f MB", v / (1024 * 1024)) end
+  return string.format("%.1f GB", v / (1024 * 1024 * 1024))
+end
+
+-- Сокращает модель CPU: убирает бренды и лишние слова, обрезает под maxChars.
+function M.format.shortCpu(text, maxChars)
+  local s = tostring(text or "")
+  if s == "" then return s end
+  s = s:gsub("%(%w+%%)", "")
+  s = s:gsub("12th Gen ", "")
+  s = s:gsub("Intel(R) ", "")
+  s = s:gsub("Intel ", "")
+  s = s:gsub("AMD ", "")
+  s = s:gsub("Ryzen ", "R ")
+  s = s:gsub("Core(TM)", "")
+  s = s:gsub("Processor", "")
+  s = s:gsub("CPU", "")
+  s = s:gsub("%s+", " ")
+  s = s:gsub("^%s+", ""):gsub("%s+$", "")
+  return M.format.fit(s, maxChars or 24)
 end
 
 return M
