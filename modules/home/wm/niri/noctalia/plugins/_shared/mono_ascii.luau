@@ -76,6 +76,12 @@ function M.widget(name)
   style.segments   = clamp(toInt(section.segments, app.segments or 16), 4, 64)
   style.ascii_cells= clamp(toInt(section.ascii_cells, app.ascii_cells or 18), 8, 64)
   style.update_ms  = clamp(toInt(section.update_ms, 1000), 500, 300000)
+  -- пробрасываем остальные ключи секции (disk_path, rows, show_swap, show_temp, …)
+  for k, v in pairs(section) do
+    if style[k] == nil then
+      style[k] = v
+    end
+  end
   return style
 end
 
