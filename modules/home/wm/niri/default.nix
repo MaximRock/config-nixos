@@ -2,6 +2,7 @@
   config,
   lib,
   variables,
+  inputs,
   ...
 }:
 
@@ -53,6 +54,11 @@ in
       config.lib.file.mkOutOfStoreSymlink "${noctaliaConfigDir}/templates/fastfetch.jsonc";
     xdg.configFile."noctalia/templates/yazi-overrides.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${noctaliaConfigDir}/templates/yazi-overrides.toml";
+
+    # Плагины mono-ascii (github:MaximRock/noctalia-mono-ascii): path-источник Noctalia —
+    # симлинк на флейк-вход, подключается в settings.toml как [[plugins.source]] mono-ascii.
+    xdg.configFile."noctalia/sources/mono-ascii".source =
+      "${inputs.noctalia-mono-ascii}";
 
     # Конфиг Noctalia (обои, бар) — симлинк в репо, чтобы GUI-изменения сохранялись
     xdg.configFile."noctalia/settings.toml".source =

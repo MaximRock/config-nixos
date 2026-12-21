@@ -62,6 +62,11 @@
       url = "github:sorokin-vladimir/tele";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    noctalia-mono-ascii = {
+      url = "github:MaximRock/noctalia-mono-ascii";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

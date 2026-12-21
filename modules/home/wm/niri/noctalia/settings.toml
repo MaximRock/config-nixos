@@ -55,24 +55,64 @@ show_label = true
 hide_when_single_layout = false
 
 [plugins]
-enabled = ["max/disk", "max/ram", "max/cpu", "max/gpu", "max/system", "max/net"]
+enabled = [
+  "maximrock/disk",
+  "maximrock/ram",
+  "maximrock/cpu",
+  "maximrock/gpu",
+  "maximrock/system",
+  "maximrock/net",
+  "maximrock/anim",
+]
 
+# mono-ascii (github:MaximRock/noctalia-mono-ascii): path-источник — симлинк на флейк-вход
+# ~/.config/noctalia/sources/mono-ascii (см. modules/home/wm/niri/default.nix)
 [[plugins.source]]
-name = "dotfiles"
+name = "mono-ascii"
 kind = "path"
-location = "/home/max/.dotfiles/modules/home/wm/niri/noctalia/plugins"
+location = "~/.config/noctalia/sources/mono-ascii"
 enabled = true
+
+[plugin_settings."maximrock/anim"]
+fps = 20
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/cpu"]
+ascii_cells = 22
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/disk"]
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/gpu"]
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/net"]
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/ram"]
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/system"]
+radius = 0
+transparency = 0
 
 [desktop_widgets]
 enabled = true
 schema_version = 2
-widget_order = ["disk_usage", "ram_usage", "cpu_usage", "gpu_usage", "system_usage", "net_usage"]
+widget_order = ["disk_usage", "ram_usage", "cpu_usage", "gpu_usage", "net_usage", "system_usage", "anim_tree", "anim_snowman"]
 
 [desktop_widgets.widget.disk_usage]
-type = "max/disk:usage"
+type = "maximrock/disk:usage"
 output = "HDMI-A-5"
-cx = 188.0
-cy = 303.5
+cx = 162.0
+cy = 156.0
 box_width = 0.0
 box_height = 0.0
 rotation = 0.0
@@ -81,22 +121,23 @@ rotation = 0.0
 background = false
 
 [desktop_widgets.widget.ram_usage]
-type = "max/ram:usage"
+type = "maximrock/ram:usage"
 output = "HDMI-A-5"
-cx = 460.0
-cy = 303.5
+cx = 162.0
+cy = 293.0
 box_width = 0.0
 box_height = 0.0
 rotation = 0.0
 
 [desktop_widgets.widget.ram_usage.settings]
 background = false
+background_color = "surface"
 
 [desktop_widgets.widget.cpu_usage]
-type = "max/cpu:usage"
+type = "maximrock/cpu:usage"
 output = "HDMI-A-5"
-cx = 732.0
-cy = 172.0
+cx = 162.0
+cy = 444.0
 box_width = 0.0
 box_height = 0.0
 rotation = 0.0
@@ -105,10 +146,10 @@ rotation = 0.0
 background = false
 
 [desktop_widgets.widget.gpu_usage]
-type = "max/gpu:usage"
+type = "maximrock/gpu:usage"
 output = "HDMI-A-5"
-cx = 1004.0
-cy = 172.0
+cx = 162.0
+cy = 579.0
 box_width = 0.0
 box_height = 0.0
 rotation = 0.0
@@ -116,11 +157,23 @@ rotation = 0.0
 [desktop_widgets.widget.gpu_usage.settings]
 background = false
 
-[desktop_widgets.widget.system_usage]
-type = "max/system:usage"
+[desktop_widgets.widget.net_usage]
+type = "maximrock/net:usage"
 output = "HDMI-A-5"
-cx = 1276.0
-cy = 172.0
+cx = 162.0
+cy = 719.5
+box_width = 0.0
+box_height = 0.0
+rotation = 0.0
+
+[desktop_widgets.widget.net_usage.settings]
+background = false
+
+[desktop_widgets.widget.system_usage]
+type = "maximrock/system:usage"
+output = "HDMI-A-5"
+cx = 162.0
+cy = 883.5
 box_width = 0.0
 box_height = 0.0
 rotation = 0.0
@@ -128,16 +181,28 @@ rotation = 0.0
 [desktop_widgets.widget.system_usage.settings]
 background = false
 
-[desktop_widgets.widget.net_usage]
-type = "max/net:usage"
+[desktop_widgets.widget.anim_tree]
+type = "maximrock/anim:tree"
 output = "HDMI-A-5"
-cx = 1548.0
-cy = 172.0
+cx = 1758.0
+cy = 250.0
 box_width = 0.0
 box_height = 0.0
 rotation = 0.0
 
-[desktop_widgets.widget.net_usage.settings]
+[desktop_widgets.widget.anim_tree.settings]
+background = false
+
+[desktop_widgets.widget.anim_snowman]
+type = "maximrock/anim:snowman"
+output = "HDMI-A-5"
+cx = 1758.0
+cy = 827.0
+box_width = 0.0
+box_height = 0.0
+rotation = 0.0
+
+[desktop_widgets.widget.anim_snowman.settings]
 background = false
 
 [theme]
