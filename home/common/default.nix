@@ -1,5 +1,8 @@
 # home/common/default.nix
-{ qtileEnable ? false, ... }:
+{
+  qtileEnable ? false,
+  ...
+}:
 
 let
   modulesHome = toString ../../modules/home;
@@ -55,7 +58,7 @@ in
     };
     git.enable = true;
 
-    flameshot.enable = false;
+    flameshot.enable = true;
     dunst.enable = qtileEnable; # уведомления — Noctalia (niri)
 
     # AI and Agents
