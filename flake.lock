@@ -449,6 +449,7 @@
         "nvf": "nvf",
         "rime": "rime",
         "sops-nix": "sops-nix",
+        "strata-nix": "strata-nix",
         "tele": "tele",
         "yandex-browser": "yandex-browser"
       }
@@ -491,6 +492,26 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "strata-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797958437,
+        "narHash": "sha256-BmjBk4/PzEW7cwm72/srRz3YvXg88U/RFVW6rvhTZLo=",
+        "owner": "MaximRock",
+        "repo": "strata-nix",
+        "rev": "32edcb275bcccf296909714d84759c084a6ecfd3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MaximRock",
+        "repo": "strata-nix",
         "type": "github"
       }
     },

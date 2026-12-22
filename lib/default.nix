@@ -9,6 +9,7 @@ let
     llm-agents
     nix-repo-navigator
     mico
+    strata-nix
     ;
 
   system = "x86_64-linux";
@@ -42,6 +43,7 @@ let
       llm-agents
       nix-repo-navigator
       mico
+      strata-nix
       overlays
       unstable
       themeName

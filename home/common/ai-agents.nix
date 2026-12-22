@@ -18,6 +18,7 @@ in
     "${modulesHome}/ai-agents/ponytail"
     "${modulesHome}/ai-agents/nix-repo-navigator"
     "${modulesHome}/ai-agents/mico"
+    "${modulesHome}/ai-agents/strata"
   ];
   programs.dyad.enable = true;
   modules.home = {
@@ -31,5 +32,6 @@ in
     ponytail.enable = true;
     nix-repo-navigator.enable = true;
     mico.enable = true;
+    strata.enable = true;
   };
 }

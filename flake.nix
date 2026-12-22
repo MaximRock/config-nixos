@@ -58,6 +58,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    strata-nix = {
+      url = "github:MaximRock/strata-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     tele = {
       url = "github:sorokin-vladimir/tele";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
