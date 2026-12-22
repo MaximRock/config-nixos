@@ -1,6 +1,6 @@
 # home/common/ai-agents.nix
 
-{ ... }:
+{ llmBackend ? "strata", ... }:
 
 let
   modulesHome = toString ../../modules/home;
@@ -32,6 +32,6 @@ in
     ponytail.enable = true;
     nix-repo-navigator.enable = true;
     mico.enable = true;
-    strata.enable = true;
+    strata.enable = llmBackend == "strata";
   };
 }

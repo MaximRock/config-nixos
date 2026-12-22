@@ -28,6 +28,8 @@ in
       '';
       shellAliases = {
         nrs = "sudo nixos-rebuild switch";
+        nrs-strata = "sudo nixos-rebuild switch --flake ~/.dotfiles#nixos";
+        nrs-llama = "sudo nixos-rebuild switch --flake ~/.dotfiles#nixos-llama";
         nrd = "sudo nixos-rebuild dry-build";
         nrlg = "sudo nixos-rebuild list-generations";
         nix-test = "nix flake check && sudo nixos-rebuild test";

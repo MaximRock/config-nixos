@@ -1,6 +1,6 @@
 # modules/nixos/llm/default.nix
 # ROCm + llama.cpp для AMD RX 6600 (gfx1032 → gfx1030)
-# Включение/выключение: modules.nixos.llm.enable в modules/nixos/common/default.nix
+# Включается только в профиле nixos-llama (modules.nixos.llm.enable).
 {
   config,
   pkgs,
@@ -28,31 +28,17 @@ let
   };
 in
 lib.mkIf config.modules.nixos.llm.enable {
-  # Драйвер AMD
-  services.xserver.videoDrivers = lib.mkDefault [ "amdgpu" ];
-
-  # Графический стек и ROCm
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = false;
-    extraPackages = [
-      unstable.rocmPackages.clr
-      unstable.rocmPackages.clr.icd
-      unstable.rocmPackages.rocblas
-      unstable.rocmPackages.hipblas
-      pkgs.mesa
-    ];
-  };
+  # ROCm-пакеты поверх общего mesa из gpu.nix
+  hardware.graphics.extraPackages = [
+    unstable.rocmPackages.clr
+    unstable.rocmPackages.clr.icd
+    unstable.rocmPackages.rocblas
+    unstable.rocmPackages.hipblas
+  ];
 
   # ROCm хардкодит пути в /opt/rocm
   systemd.tmpfiles.rules = [
     "L+ /opt/rocm - - - - ${rocmEnv}"
-  ];
-
-  # Доступ к GPU (/dev/kfd, /dev/dri)
-  users.users.max.extraGroups = lib.mkAfter [
-    "video"
-    "render"
   ];
 
   # Маскируем RX 6600 (gfx1032) под поддерживаемый gfx1030

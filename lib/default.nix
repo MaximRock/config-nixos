@@ -74,11 +74,11 @@ in
     ;
 
   mkNixosConfiguration =
-    { hostName, hostPath }:
+    { hostName, hostPath, llmBackend ? "strata" }:
     nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = specialArgs // {
-        inherit hostName;
+        inherit hostName llmBackend;
       };
       modules = [
         sops-nix.nixosModules.sops
@@ -86,6 +86,9 @@ in
         ../modules/nixos
         home-manager.nixosModules.home-manager
         ../modules/nixos/home-manager.nix
+        ({ ... }: {
+          modules.nixos.llm.enable = llmBackend == "llama";
+        })
       ];
     };
 }

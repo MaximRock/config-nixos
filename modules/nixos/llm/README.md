@@ -1,12 +1,26 @@
 # LLM — llama.cpp / llama-server
 
 ROCm + llama.cpp для AMD RX 6600 (8GB VRAM, gfx1032 → gfx1030).
-Модуль: `modules/nixos/llm/default.nix` (ROCm-окружение: драйвер, пакеты, /opt/rocm).
+Модуль: `modules/nixos/llm/default.nix` (ROCm-окружение: пакеты, /opt/rocm).
+Общий GPU-доступ (mesa, amdgpu, группы `video`/`render`) — в `modules/nixos/llm/gpu.nix`.
 
-## Включение/выключение
+## Режимы и переключение
 
-Тумблер `modules.nixos.llm.enable` (по умолчанию `true`) в `modules/nixos/common/default.nix`:
-при `false` конфигурация модуля отключается — ROCm и llama-cpp не ставятся в систему.
+В flake два профиля:
+
+- `nixos` — Strata (llama.cpp и ROCm выключены; порт 8080 свободен для Strata);
+- `nixos-llama` — llama.cpp + ROCm (Strata отключена).
+
+Команды:
+
+```sh
+nrs-strata   # sudo nixos-rebuild switch --flake ~/.dotfiles#nixos
+nrs-llama    # sudo nixos-rebuild switch --flake ~/.dotfiles#nixos-llama
+```
+
+Тумблер `modules.nixos.llm.enable` (по умолчанию `false`) включает только
+ROCm/llama.cpp-часть (`modules/nixos/llm/default.nix`); общий GPU-доступ
+остаётся всегда.
 
 > Статус: модуль **выключен**, локальные модели не тестируются. Ниже — итоги
 > испытаний и кандидаты на следующий круг.

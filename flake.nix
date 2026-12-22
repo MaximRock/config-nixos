@@ -89,6 +89,12 @@
         nixos = lib.mkNixosConfiguration {
           hostName = "nixos";
           hostPath = ./hosts/nixos;
+          llmBackend = "strata";
+        };
+        nixos-llama = lib.mkNixosConfiguration {
+          hostName = "nixos";
+          hostPath = ./hosts/nixos;
+          llmBackend = "llama";
         };
       };
     };

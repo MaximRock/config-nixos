@@ -8,12 +8,13 @@
     ./base.nix
     ./packages.nix
     ./user.nix
+    ../llm/gpu.nix
     ../llm
   ];
 
   options.modules.nixos.llm.enable = lib.mkOption {
     type = lib.types.bool;
-    default = true;
-    description = "Включить LLM-модуль (llama.cpp с ROCm)";
+    default = false;
+    description = "Включить ROCm и llama.cpp (профиль nixos-llama)";
   };
 }
