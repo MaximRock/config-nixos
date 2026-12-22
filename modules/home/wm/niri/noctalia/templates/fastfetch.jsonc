@@ -2,13 +2,13 @@
   "logo": {
     "type": "kitty",
     "source": "$HOME/.config/fastfetch/logo.png",
-    "width": 30,
-    "height": 15,
+    "width": 24,
+    "height": 12,
     "padding": {
       "top": 1,
       "bottom": 1,
       "left": 2,
-      "right": 4
+      "right": 2
     }
   },
   "color": {
@@ -72,7 +72,8 @@
     {
       "type": "cpu",
       "key": " ",
-      "keyColor": "{{colors.error.default.hex}}"
+      "keyColor": "{{colors.error.default.hex}}",
+      "format": "{name} @ {freq-max}"
     },
     {
       "type": "gpu",
