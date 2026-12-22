@@ -61,6 +61,7 @@ enabled = [
   "maximrock/cpu",
   "maximrock/gpu",
   "maximrock/system",
+  "maximrock/nixos",
   "maximrock/net",
   "maximrock/anim",
 ]
@@ -95,6 +96,10 @@ transparency = 0
 radius = 0
 transparency = 0
 
+[plugin_settings."maximrock/nixos"]
+radius = 0
+transparency = 0
+
 [plugin_settings."maximrock/ram"]
 radius = 0
 transparency = 0
@@ -106,7 +111,7 @@ transparency = 0
 [desktop_widgets]
 enabled = true
 schema_version = 2
-widget_order = ["disk_usage", "ram_usage", "cpu_usage", "gpu_usage", "net_usage", "system_usage", "anim_tree", "anim_snowman"]
+widget_order = ["disk_usage", "ram_usage", "cpu_usage", "gpu_usage", "net_usage", "system_usage", "nixos_usage", "anim_tree", "anim_snowman"]
 
 [desktop_widgets.widget.disk_usage]
 type = "maximrock/disk:usage"
@@ -179,6 +184,18 @@ box_height = 0.0
 rotation = 0.0
 
 [desktop_widgets.widget.system_usage.settings]
+background = false
+
+[desktop_widgets.widget.nixos_usage]
+type = "maximrock/nixos:usage"
+output = "HDMI-A-5"
+cx = 1758.0
+cy = 557.0
+box_width = 0.0
+box_height = 0.0
+rotation = 0.0
+
+[desktop_widgets.widget.nixos_usage.settings]
 background = false
 
 [desktop_widgets.widget.anim_tree]
