@@ -58,7 +58,7 @@ in
     };
     git.enable = true;
 
-    flameshot.enable = true;
+    flameshot.enable = false;
     dunst.enable = qtileEnable; # уведомления — Noctalia (niri)
 
     # AI and Agents
