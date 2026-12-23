@@ -46,6 +46,11 @@
     };
   };
 
+  # === Swap (zram) ===
+  # Сжатый swap в RAM — страховка от OOM при пиках (локальные LLM ~21–22 GiB).
+  # Дефолты NixOS: zstd, 50% RAM (~15.5 GiB логически), priority 5.
+  zramSwap.enable = true;
+
   # === Network (без hostname — он host-specific) ===
   networking.networkmanager.enable = true;
 
