@@ -245,11 +245,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797355389,
-        "narHash": "sha256-g/1E811tBeHGrv/zqgHwNR/AZAVRg2/fICygPPBy9gk=",
+        "lastModified": 1798038963,
+        "narHash": "sha256-gbkPBASNBNDMJVc523OjDLIvYduyiffku6CfuZjOtpE=",
         "owner": "MaximRock",
         "repo": "mico",
-        "rev": "bd699e636d22dc375fb7a9169676c07fcb625954",
+        "rev": "89e18e4c9ba4a4945a0231263ff8c77121e9753f",
         "type": "github"
       },
       "original": {
