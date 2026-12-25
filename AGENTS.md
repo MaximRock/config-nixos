@@ -1,5 +1,11 @@
 # AGENTS.md — `.dotfiles`
 
+## База знаний
+
+Правила и паттерны: `~/kb/README.md` (подключается глобально в `~/.config/opencode/opencode.jsonc`).
+Общие правила кода — `~/kb/rules/coding.md`, планы и статусы — `~/kb/rules/work-plans.md`.
+Паттерны проектов — `~/kb/patterns/`, карточки проектов — `~/kb/projects/`.
+
 ## Structure
 
 Single-host NixOS flake + home-manager. User `max`, system `x86_64-linux`, stateVersion `25.11`.

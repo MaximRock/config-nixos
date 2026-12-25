@@ -5,6 +5,9 @@
   "autoupdate": false,
   "share": "manual",
   "shell": "bash",
+  "instructions": [
+    "~/kb/AGENTS.md"
+  ],
   "provider": {
     "openrouter": {
       "options": {
