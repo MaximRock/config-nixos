@@ -68,6 +68,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    antialgorithm = {
+      url = "github:mankidev/antialgorithm";
+      flake = false;
+    };
+
     noctalia-mono-ascii = {
       url = "github:MaximRock/noctalia-mono-ascii";
       inputs.nixpkgs.follows = "nixpkgs";

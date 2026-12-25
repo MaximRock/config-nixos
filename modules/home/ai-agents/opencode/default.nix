@@ -4,6 +4,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   variables,
   llm-agents,
   ...
@@ -78,6 +79,7 @@ in
         config.lib.file.mkOutOfStoreSymlink "${base}/skills/nixos-rules/SKILL.md";
       "opencode/skills/simple-explainer/SKILL.md".source =
         config.lib.file.mkOutOfStoreSymlink "${base}/skills/simple-explainer/SKILL.md";
+      "opencode/skills/antialgorithm".source = inputs.antialgorithm;
     } // listToAttrs (map (name: {
       name = "opencode/skills/${name}";
       value.source = config.lib.file.mkOutOfStoreSymlink "${uupm}/.claude/skills/${name}";
