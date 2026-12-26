@@ -52,7 +52,10 @@
   zramSwap.enable = true;
 
   # === Network (без hostname — он host-specific) ===
-  networking.networkmanager.enable = true;
+  networking = {
+    networkmanager.enable = true;
+    enableIPv6 = false;
+  };
 
   # === Locale & Timezone ===
   time.timeZone = "Europe/Moscow";
