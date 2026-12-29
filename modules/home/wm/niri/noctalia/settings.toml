@@ -15,16 +15,11 @@ path = "/home/max/.dotfiles/modules/home/wm/niri/wallpapers/golden-domes.png"
 [backdrop]
 enabled = false
 
-# Заставка «матрица» (neo) при простое; выход по клавише/движению мыши, без пароля
+# Idle-заставка — плагин maximrock/saver (maximrock/saver:watch): табло по простою
+# через timeout_min в [plugin_settings."maximrock/saver"]; встроенных idle-поведений нет.
 [idle]
-behavior_order = ["matrix"]
+behavior_order = []
 pre_action_fade_seconds = 0
-
-[idle.behavior.matrix]
-timeout = 120
-action = "command"
-command = "setsid -f foot -a matrix-saver -F -e neo"
-resume_command = "pkill -x neo"
 
 # Экранная блокировка паролем выключена полностью (в т.ч. при засыпании/крышке)
 [lockscreen]
@@ -65,6 +60,7 @@ enabled = [
   "maximrock/github",
   "maximrock/net",
   "maximrock/anim",
+  "maximrock/saver",
 ]
 
 # mono-ascii (github:MaximRock/noctalia-mono-ascii): path-источник — симлинк на флейк-вход
@@ -77,6 +73,11 @@ enabled = true
 
 [plugin_settings."maximrock/anim"]
 fps = 20
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/saver"]
+timeout_min = 2
 radius = 0
 transparency = 0
 

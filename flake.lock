@@ -261,11 +261,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798218900,
-        "narHash": "sha256-3T3ahY/7I3ohV2qotlnV5SOoFurDEdYlz7Mbr4fl6y4=",
+        "lastModified": 1798482084,
+        "narHash": "sha256-tsgRyZwzZvXpdUFGbfl8hJeVi0JWF+2GawsmpU2nwqw=",
         "owner": "MaximRock",
         "repo": "mico",
-        "rev": "1cb038771ea8d03250b8dee8b6b4eabd6c64962a",
+        "rev": "8b6d57d7c9444b4f50e72aa792812fc519860ac4",
         "type": "github"
       },
       "original": {
@@ -350,11 +350,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798219206,
-        "narHash": "sha256-AqPOb7ZQjlboAohylEM1JCLk0H0WAyFkv67y0hbVRqE=",
+        "lastModified": 1798567508,
+        "narHash": "sha256-AMqfEJw2VNdhzX+RduZcnrXsJvSFRRJbPMKUT3JJOCY=",
         "owner": "MaximRock",
         "repo": "noctalia-mono-ascii",
-        "rev": "4f605bf84317853b250c18b4b67a2995769b480b",
+        "rev": "da92fb62b0905344cfe8a31a88c6eccac9b2783a",
         "type": "github"
       },
       "original": {
