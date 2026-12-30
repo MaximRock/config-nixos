@@ -9,7 +9,7 @@ ansi = [
     "{{colors.terminal_normal_cyan.default.hex}}",
     "{{colors.terminal_normal_white.default.hex}}",
 ]
-background = "{{colors.terminal_background.default.hex}}"
+background = "{{colors.surface_container_lowest.default.hex}}"
 brights = [
     "{{colors.terminal_bright_black.default.hex}}",
     "{{colors.terminal_bright_red.default.hex}}",
@@ -31,16 +31,17 @@ selection_fg = "{{colors.terminal_selection_fg.default.hex}}"
 split = "{{colors.terminal_bright_black.default.hex}}"
 visual_bell = "{{colors.terminal_normal_black.default.hex}}"
 
+# Терминал — приглушённая (muted) версия палитры, остальные приложения остаются soft.
 [colors.indexed]
-16 = "{{colors.secondary.default.hex}}"
+16 = "{{colors.secondary.default.hex | desaturate 35 | darken 8}}"
 17 = "{{colors.terminal_cursor.default.hex}}"
 
 [colors.tab_bar]
-background = "{{colors.terminal_background.default.hex | darken 0.1}}"
+background = "{{colors.surface_container_lowest.default.hex}}"
 inactive_tab_edge = "{{colors.terminal_selection_bg.default.hex}}"
 
 [colors.tab_bar.active_tab]
-bg_color = "{{colors.primary.default.hex}}"
+bg_color = "{{colors.primary.default.hex | desaturate 35 | darken 8}}"
 fg_color = "{{colors.on_primary.default.hex}}"
 intensity = "Normal"
 italic = false
@@ -48,7 +49,7 @@ strikethrough = false
 underline = "None"
 
 [colors.tab_bar.inactive_tab]
-bg_color = "{{colors.terminal_background.default.hex | darken 0.05}}"
+bg_color = "{{colors.surface_container_lowest.default.hex}}"
 fg_color = "{{colors.terminal_foreground.default.hex}}"
 intensity = "Normal"
 italic = false
@@ -56,7 +57,7 @@ strikethrough = false
 underline = "None"
 
 [colors.tab_bar.inactive_tab_hover]
-bg_color = "{{colors.terminal_background.default.hex}}"
+bg_color = "{{colors.surface_container_lowest.default.hex}}"
 fg_color = "{{colors.terminal_foreground.default.hex}}"
 intensity = "Normal"
 italic = false
