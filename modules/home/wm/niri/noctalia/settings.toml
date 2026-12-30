@@ -8,7 +8,7 @@ enabled = true
 fill_mode = "crop"
 
 [wallpaper.default]
-path = "/home/max/.dotfiles/modules/home/wm/niri/wallpapers/golden-domes.png"
+path = "/home/max/.dotfiles/modules/home/wm/niri/wallpapers/temple-during-winter-day.png"
 
 # Размытая подложка обоев выключена: прозрачный wezterm должен показывать
 # резкие обои, а не синеватый blur-фон (overview остаётся без backdrop).
@@ -61,6 +61,7 @@ enabled = [
   "maximrock/net",
   "maximrock/anim",
   "maximrock/saver",
+  "maximrock/rain",
 ]
 
 # mono-ascii (github:MaximRock/noctalia-mono-ascii): path-источник — симлинк на флейк-вход
@@ -77,6 +78,11 @@ radius = 0
 transparency = 0
 
 [plugin_settings."maximrock/saver"]
+timeout_min = 0
+radius = 0
+transparency = 0
+
+[plugin_settings."maximrock/rain"]
 timeout_min = 2
 radius = 0
 transparency = 0
