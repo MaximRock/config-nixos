@@ -350,11 +350,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798732932,
-        "narHash": "sha256-4hMCiGmC5C+kXtZtqCAJDjqH027esxczJ3VynLbIV6k=",
+        "lastModified": 1798733317,
+        "narHash": "sha256-zaQu/0zLTqztkqluDM94qn88F0JNYuGWXP5pEGsXNiA=",
         "owner": "MaximRock",
         "repo": "noctalia-mono-ascii",
-        "rev": "a622e917d1be3a08f41e36ecab1a59e9a5823d38",
+        "rev": "ca7c0f21c853d2a9a089e21ad57c50ebc81ff09a",
         "type": "github"
       },
       "original": {
